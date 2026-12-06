@@ -1,0 +1,943 @@
+
+/* =========================================
+   ASTRAL SUMMIT — COURSE FOUR
+========================================= */
+
+.course-four {
+  --royal-gold: #f6d78b;
+  --royal-gold-bright: #fff0bd;
+  --royal-blue: #718bdc;
+  --royal-purple: #a78be8;
+  --royal-ink: #100d24;
+
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 24px 70px;
+  color: #fff9eb;
+  background: var(--royal-ink);
+}
+
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
+
+.course-four-background {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  background-image: url("/images/backgrounds/AstralSummit.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.04);
+  animation: astralBackgroundDrift 35s ease-in-out infinite alternate;
+}
+
+@keyframes astralBackgroundDrift {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: scale(1.12) translate3d(-1%, -1%, 0);
+  }
+}
+
+/* =========================================
+   VIGNETTE AND LIGHTING
+========================================= */
+
+.course-four-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 10, 34, 0.38) 0%,
+      rgba(14, 10, 36, 0.08) 35%,
+      rgba(10, 8, 28, 0.35) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 45%,
+      transparent 25%,
+      rgba(8, 6, 24, 0.42) 100%
+    );
+}
+
+.course-four-glow {
+  position: fixed;
+  inset: -20%;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(255, 218, 143, 0.19),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 15% 75%,
+      rgba(112, 126, 255, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 85% 25%,
+      rgba(180, 132, 255, 0.16),
+      transparent 35%
+    );
+  animation: royalGlowPulse 9s ease-in-out infinite alternate;
+}
+
+@keyframes royalGlowPulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================
+   CELESTIAL PARTICLES
+========================================= */
+
+.course-four-particles {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(circle, rgba(255, 238, 190, 0.9) 1px, transparent 2px),
+    radial-gradient(circle, rgba(182, 196, 255, 0.8) 1px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.75) 1px, transparent 2px);
+  background-size: 170px 170px, 230px 230px, 310px 310px;
+  background-position: 0 0, 65px 85px, 120px 35px;
+  animation: starFieldDrift 55s linear infinite;
+}
+
+@keyframes starFieldDrift {
+  from {
+    background-position: 0 0, 65px 85px, 120px 35px;
+  }
+
+  to {
+    background-position: 170px -170px, -165px -145px, 430px -275px;
+  }
+}
+
+/* =========================================
+   FLOATING STARS
+========================================= */
+
+.course-four-stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.course-four-stars span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--royal-gold-bright);
+  box-shadow:
+    0 0 8px rgba(255, 229, 165, 0.9),
+    0 0 18px rgba(255, 208, 115, 0.65);
+  opacity: 0;
+  animation: floatingStar 9s ease-in-out infinite;
+}
+
+.course-four-stars span:nth-child(1) {
+  left: 8%;
+  top: 78%;
+  animation-delay: -1s;
+}
+
+.course-four-stars span:nth-child(2) {
+  left: 17%;
+  top: 45%;
+  animation-delay: -4s;
+}
+
+.course-four-stars span:nth-child(3) {
+  left: 28%;
+  top: 86%;
+  animation-delay: -6s;
+}
+
+.course-four-stars span:nth-child(4) {
+  left: 39%;
+  top: 25%;
+  animation-delay: -2s;
+}
+
+.course-four-stars span:nth-child(5) {
+  left: 49%;
+  top: 73%;
+  animation-delay: -7s;
+}
+
+.course-four-stars span:nth-child(6) {
+  left: 61%;
+  top: 35%;
+  animation-delay: -3s;
+}
+
+.course-four-stars span:nth-child(7) {
+  left: 72%;
+  top: 82%;
+  animation-delay: -5s;
+}
+
+.course-four-stars span:nth-child(8) {
+  left: 84%;
+  top: 48%;
+  animation-delay: -8s;
+}
+
+.course-four-stars span:nth-child(9) {
+  left: 93%;
+  top: 22%;
+  animation-delay: -2.5s;
+}
+
+.course-four-stars span:nth-child(10) {
+  left: 12%;
+  top: 18%;
+  animation-delay: -6.5s;
+}
+
+.course-four-stars span:nth-child(11) {
+  left: 56%;
+  top: 12%;
+  animation-delay: -4.5s;
+}
+
+.course-four-stars span:nth-child(12) {
+  left: 76%;
+  top: 15%;
+  animation-delay: -1.5s;
+}
+
+@keyframes floatingStar {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 15px, 0) scale(0.5);
+  }
+
+  30% {
+    opacity: 0.9;
+  }
+
+  65% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, -75px, 0) scale(1.4);
+  }
+}
+
+/* =========================================
+   FLOATING CRYSTAL MOTES
+========================================= */
+
+.course-four-crystal-motes {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.course-four-crystal-motes span {
+  position: absolute;
+  width: 10px;
+  height: 15px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 215, 130, 0.18),
+    rgba(157, 154, 255, 0.6)
+  );
+  clip-path: polygon(50% 0%, 100% 35%, 75% 100%, 25% 100%, 0% 35%);
+  filter: drop-shadow(0 0 7px rgba(255, 222, 147, 0.8));
+  opacity: 0;
+  animation: crystalDrift 16s ease-in-out infinite;
+}
+
+.course-four-crystal-motes span:nth-child(1) {
+  left: 12%;
+  top: 85%;
+  animation-delay: -3s;
+}
+
+.course-four-crystal-motes span:nth-child(2) {
+  left: 29%;
+  top: 95%;
+  animation-delay: -9s;
+}
+
+.course-four-crystal-motes span:nth-child(3) {
+  left: 48%;
+  top: 80%;
+  animation-delay: -6s;
+}
+
+.course-four-crystal-motes span:nth-child(4) {
+  left: 68%;
+  top: 92%;
+  animation-delay: -12s;
+}
+
+.course-four-crystal-motes span:nth-child(5) {
+  left: 82%;
+  top: 78%;
+  animation-delay: -5s;
+}
+
+.course-four-crystal-motes span:nth-child(6) {
+  left: 94%;
+  top: 90%;
+  animation-delay: -10s;
+}
+
+@keyframes crystalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0) rotate(0deg) scale(0.6);
+  }
+
+  25% {
+    opacity: 0.75;
+  }
+
+  70% {
+    opacity: 0.55;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-25px, -110vh, 0) rotate(240deg) scale(1.2);
+  }
+}
+
+/* =========================================
+   CELESTIAL RINGS
+========================================= */
+
+.course-four-rings {
+  position: fixed;
+  width: min(80vw, 900px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 45%;
+  z-index: -2;
+  pointer-events: none;
+  border: 1px solid rgba(255, 220, 145, 0.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 35px rgba(255, 218, 143, 0.06),
+    inset 0 0 35px rgba(255, 218, 143, 0.05);
+  transform: translate(-50%, -50%) rotateX(65deg);
+  animation: celestialRingRotate 75s linear infinite;
+}
+
+.course-four-rings::before,
+.course-four-rings::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(178, 174, 255, 0.18);
+  border-radius: 50%;
+}
+
+.course-four-rings::before {
+  transform: rotate(55deg) scaleX(1.3);
+}
+
+.course-four-rings::after {
+  inset: 18%;
+  border-color: rgba(255, 225, 164, 0.16);
+  transform: rotate(-55deg) scaleX(1.4);
+}
+
+@keyframes celestialRingRotate {
+  from {
+    transform: translate(-50%, -50%) rotateX(65deg) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotateX(65deg) rotate(360deg);
+  }
+}
+
+/* =========================================
+   ATMOSPHERE
+========================================= */
+
+.course-four-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(255, 225, 160, 0.035) 50%,
+      transparent 75%
+    );
+  background-size: 250% 100%;
+  animation: royalLightSweep 18s ease-in-out infinite;
+}
+
+@keyframes royalLightSweep {
+  0% {
+    background-position: 150% 0;
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+
+  100% {
+    background-position: -150% 0;
+    opacity: 0.3;
+  }
+}
+
+/* =========================================
+   COURSE HEADER
+========================================= */
+
+.course-four-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin: 0 auto 35px;
+  width: 100%;
+  animation: royalHeaderEnter 1.2s ease both;
+}
+
+.course-four-eyebrow {
+  margin: 0 0 10px;
+  color: var(--royal-gold);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(255, 218, 143, 0.55);
+}
+
+.course-four-header h1 {
+  margin: 0;
+  color: #fff6dd;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  text-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(255, 220, 155, 0.45),
+    0 0 50px rgba(255, 205, 120, 0.25);
+}
+
+.course-four-subtitle {
+  margin: 12px 0 0;
+  color: rgba(255, 239, 207, 0.9);
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@keyframes royalHeaderEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   DIALOGUE SCENE
+========================================= */
+
+.course-four-scene {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 1050px);
+  margin: auto auto 0;
+  animation: sceneRise 0.8s ease both;
+}
+
+@keyframes sceneRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   GAME STAGE
+========================================= */
+
+.course-four-game-stage {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 1150px);
+  margin: auto;
+  padding: 18px;
+  border: 1px solid rgba(255, 225, 164, 0.35);
+  border-radius: 24px;
+  background: rgba(15, 13, 38, 0.72);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.45),
+    0 0 35px rgba(255, 216, 139, 0.12),
+    inset 0 0 25px rgba(255, 227, 170, 0.06);
+  animation: gameStageGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes gameStageGlow {
+  from {
+    box-shadow:
+      0 20px 70px rgba(0, 0, 0, 0.45),
+      0 0 25px rgba(255, 216, 139, 0.1),
+      inset 0 0 25px rgba(255, 227, 170, 0.04);
+  }
+
+  to {
+    box-shadow:
+      0 20px 70px rgba(0, 0, 0, 0.45),
+      0 0 45px rgba(255, 216, 139, 0.2),
+      inset 0 0 30px rgba(255, 227, 170, 0.08);
+  }
+}
+
+/* =========================================
+   OVERLAYS
+========================================= */
+
+.course-four-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgba(8, 6, 25, 0.72);
+  backdrop-filter: blur(10px);
+  animation: overlayAppear 0.65s ease both;
+}
+
+@keyframes overlayAppear {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+
+  to {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* =========================================
+   VICTORY PANEL
+========================================= */
+
+.course-four-victory-panel {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 620px);
+  padding: 55px 42px;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid rgba(255, 224, 159, 0.65);
+  border-radius: 28px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(48, 38, 82, 0.97),
+      rgba(17, 15, 44, 0.98)
+    );
+  box-shadow:
+    0 25px 90px rgba(0, 0, 0, 0.55),
+    0 0 55px rgba(255, 215, 135, 0.18),
+    inset 0 0 35px rgba(255, 224, 159, 0.07);
+  animation: victoryPanelEnter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.course-four-victory-panel::before,
+.course-four-victory-panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.course-four-victory-panel::before {
+  width: 360px;
+  height: 360px;
+  top: -230px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 222, 150, 0.22);
+  filter: blur(65px);
+}
+
+.course-four-victory-panel::after {
+  width: 280px;
+  height: 280px;
+  bottom: -220px;
+  right: -100px;
+  background: rgba(153, 134, 255, 0.2);
+  filter: blur(55px);
+}
+
+@keyframes victoryPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.course-four-victory-glow {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(255, 223, 155, 0.08),
+    transparent,
+    rgba(169, 150, 255, 0.08),
+    transparent
+  );
+  animation: victoryGlowRotate 30s linear infinite;
+}
+
+@keyframes victoryGlowRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.course-four-victory-eyebrow {
+  margin: 0 0 15px;
+  color: var(--royal-gold);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.course-four-victory-panel h1 {
+  margin: 0;
+  color: #fff4d8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 500;
+  text-shadow: 0 0 25px rgba(255, 221, 148, 0.4);
+}
+
+.course-four-medal {
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  margin: 30px auto;
+  border: 2px solid rgba(255, 231, 177, 0.9);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #fff2c7,
+      #d8aa58 38%,
+      #80552e 100%
+    );
+  box-shadow:
+    0 0 25px rgba(255, 222, 143, 0.55),
+    0 0 60px rgba(255, 213, 123, 0.25),
+    inset 0 0 15px rgba(255, 255, 255, 0.55);
+  animation: royalMedalFloat 4s ease-in-out infinite;
+}
+
+.course-four-medal span {
+  color: #fff9e8;
+  font-size: 4rem;
+  line-height: 1;
+  text-shadow:
+    0 2px 4px rgba(73, 44, 13, 0.55),
+    0 0 15px rgba(255, 255, 255, 0.65);
+}
+
+@keyframes royalMedalFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+.course-four-victory-panel h2 {
+  margin: 0 0 16px;
+  color: var(--royal-gold-bright);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 15px rgba(255, 222, 143, 0.35);
+}
+
+.course-four-victory-panel > p:not(.course-four-victory-eyebrow) {
+  max-width: 450px;
+  margin: 12px auto;
+  color: rgba(255, 247, 230, 0.9);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.course-four-victory-subtitle {
+  color: var(--royal-gold) !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem !important;
+  font-style: italic;
+}
+
+/* =========================================
+   CONTINUE BUTTON
+========================================= */
+
+.course-four-continue {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 54px;
+  margin-top: 25px;
+  padding: 14px 34px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 241, 203, 0.85);
+  border-radius: 999px;
+  color: #30203e;
+  background: linear-gradient(
+    110deg,
+    #f7d995,
+    #fff1c7,
+    #d6a955
+  );
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 6px 25px rgba(255, 212, 127, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.course-four-continue::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 45%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: rotate(25deg);
+  transition: left 0.65s ease;
+}
+
+.course-four-continue:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 10px 35px rgba(255, 212, 127, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.course-four-continue:hover::before {
+  left: 130%;
+}
+
+.course-four-continue:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.course-four-continue:focus-visible {
+  outline: 3px solid #fff5d7;
+  outline-offset: 5px;
+}
+
+/* =========================================
+   COMPLETE PANEL
+========================================= */
+
+.course-four-complete-panel h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+}
+
+/* =========================================
+   ERROR PANEL
+========================================= */
+
+.course-four-error {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  padding: 35px;
+  border: 1px solid rgba(255, 225, 164, 0.4);
+  border-radius: 18px;
+  background: rgba(17, 15, 44, 0.9);
+  text-align: center;
+}
+
+.course-four-error h1 {
+  color: var(--royal-gold-bright);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .course-four {
+    padding: 35px 16px 45px;
+  }
+
+  .course-four-header {
+    margin-bottom: 25px;
+  }
+
+  .course-four-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+  }
+
+  .course-four-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+
+  .course-four-game-stage {
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .course-four-victory-panel {
+    padding: 42px 24px;
+    border-radius: 22px;
+  }
+
+  .course-four-medal {
+    width: 100px;
+    height: 100px;
+  }
+
+  .course-four-medal span {
+    font-size: 3.4rem;
+  }
+
+  .course-four-continue {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 0.8rem;
+  }
+
+  .course-four-rings {
+    width: 115vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .course-four {
+    padding: 28px 12px 35px;
+  }
+
+  .course-four-header h1 {
+    font-size: 2.35rem;
+  }
+
+  .course-four-victory-panel {
+    padding: 36px 19px;
+  }
+
+  .course-four-victory-panel > p:not(.course-four-victory-eyebrow) {
+    font-size: 0.9rem;
+  }
+
+  .course-four-overlay {
+    padding: 14px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .course-four-background,
+  .course-four-glow,
+  .course-four-particles,
+  .course-four-stars span,
+  .course-four-crystal-motes span,
+  .course-four-rings,
+  .course-four-atmosphere,
+  .course-four-header,
+  .course-four-scene,
+  .course-four-game-stage,
+  .course-four-overlay,
+  .course-four-victory-panel,
+  .course-four-victory-glow,
+  .course-four-medal {
+    animation: none !important;
+  }
+
+  .course-four-continue {
+    transition: none;
+  }
+}

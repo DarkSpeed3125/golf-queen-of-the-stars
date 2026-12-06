@@ -1,0 +1,922 @@
+
+/* =========================================
+   COURSE TWO — SHATTERED RIDGE
+========================================= */
+
+.course-two-scene {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #190f1b;
+  color: #fff;
+
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* =========================================
+   LAYER 1 — BACKGROUND ARTWORK
+========================================= */
+
+.course-two-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background-image: url("/images/backgrounds/ShatteredRidge.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  transform: scale(1.02);
+
+  animation: ridgeBreathing 35s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+@keyframes ridgeBreathing {
+  from {
+    transform: scale(1.02);
+  }
+
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* =========================================
+   LAYER 2 — VIGNETTE
+========================================= */
+
+.course-two-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(18, 7, 18, 0.18),
+      rgba(18, 7, 18, 0.04) 35%,
+      rgba(18, 7, 18, 0.28) 65%,
+      rgba(12, 5, 15, 0.82)
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   LAYER 3 — CRIMSON CRYSTAL GLOW
+========================================= */
+
+.course-two-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background:
+    radial-gradient(
+      ellipse at 18% 55%,
+      rgba(255, 65, 85, 0.2),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 82% 40%,
+      rgba(255, 105, 65, 0.16),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 50% 75%,
+      rgba(180, 40, 100, 0.12),
+      transparent 48%
+    );
+
+  animation: crimsonGlow 8s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+@keyframes crimsonGlow {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   LAYER 4 — FLOATING PARTICLES
+========================================= */
+
+.course-two-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(255, 175, 145, 0.8) 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle,
+      rgba(255, 95, 105, 0.75) 1.5px,
+      transparent 2.5px
+    ),
+    radial-gradient(
+      circle,
+      rgba(255, 220, 190, 0.65) 1px,
+      transparent 2px
+    );
+
+  background-size:
+    180px 200px,
+    250px 270px,
+    320px 300px;
+
+  background-position:
+    0 0,
+    60px 90px,
+    120px 40px;
+
+  animation: ridgeParticleDrift 30s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes ridgeParticleDrift {
+  from {
+    background-position:
+      0 0,
+      60px 90px,
+      120px 40px;
+  }
+
+  to {
+    background-position:
+      0 -400px,
+      60px -330px,
+      120px -460px;
+  }
+}
+
+/* =========================================
+   LAYER 5 — DRIFTING CANYON MIST
+========================================= */
+
+.course-two-mist {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.course-two-mist span {
+  position: absolute;
+
+  width: 55vw;
+  height: 16vh;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(210, 175, 205, 0.15),
+      rgba(160, 130, 165, 0.06) 45%,
+      transparent 75%
+    );
+
+  filter: blur(24px);
+
+  opacity: 0.5;
+
+  animation: canyonMistDrift 28s ease-in-out infinite alternate;
+}
+
+.course-two-mist span:nth-child(1) {
+  left: -15%;
+  bottom: 13%;
+  animation-delay: 0s;
+}
+
+.course-two-mist span:nth-child(2) {
+  right: -20%;
+  bottom: 25%;
+  animation-delay: -7s;
+}
+
+.course-two-mist span:nth-child(3) {
+  left: 20%;
+  bottom: 5%;
+  animation-delay: -14s;
+}
+
+.course-two-mist span:nth-child(4) {
+  right: 5%;
+  bottom: 45%;
+  animation-delay: -20s;
+}
+
+@keyframes canyonMistDrift {
+  from {
+    transform: translateX(-5%) translateY(8px) scale(0.95);
+    opacity: 0.25;
+  }
+
+  to {
+    transform: translateX(12%) translateY(-12px) scale(1.15);
+    opacity: 0.65;
+  }
+}
+
+/* =========================================
+   LAYER 6 — FLOATING CRIMSON EMBERS
+========================================= */
+
+.course-two-embers {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.course-two-embers span {
+  position: absolute;
+  bottom: -20px;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: #ff9a79;
+
+  box-shadow:
+    0 0 6px 2px rgba(255, 95, 65, 0.7),
+    0 0 15px 5px rgba(255, 65, 45, 0.3);
+
+  opacity: 0;
+
+  animation: emberRise 12s linear infinite;
+}
+
+.course-two-embers span:nth-child(1) {
+  left: 8%;
+  animation-delay: 0s;
+}
+
+.course-two-embers span:nth-child(2) {
+  left: 18%;
+  animation-delay: 4s;
+}
+
+.course-two-embers span:nth-child(3) {
+  left: 29%;
+  animation-delay: 7s;
+}
+
+.course-two-embers span:nth-child(4) {
+  left: 39%;
+  animation-delay: 2s;
+}
+
+.course-two-embers span:nth-child(5) {
+  left: 49%;
+  animation-delay: 9s;
+}
+
+.course-two-embers span:nth-child(6) {
+  left: 59%;
+  animation-delay: 5s;
+}
+
+.course-two-embers span:nth-child(7) {
+  left: 69%;
+  animation-delay: 1s;
+}
+
+.course-two-embers span:nth-child(8) {
+  left: 79%;
+  animation-delay: 6s;
+}
+
+.course-two-embers span:nth-child(9) {
+  left: 89%;
+  animation-delay: 3s;
+}
+
+.course-two-embers span:nth-child(10) {
+  left: 95%;
+  animation-delay: 8s;
+}
+
+.course-two-embers span:nth-child(11) {
+  left: 34%;
+  animation-delay: 10s;
+}
+
+.course-two-embers span:nth-child(12) {
+  left: 74%;
+  animation-delay: 11s;
+}
+
+@keyframes emberRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  70% {
+    opacity: 0.65;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(35px, -100vh) scale(1.2);
+  }
+}
+
+/* =========================================
+   LAYER 7 — WINDBLOWN RED LEAVES
+========================================= */
+
+.course-two-leaves {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.course-two-leaves span {
+  position: absolute;
+  left: -10%;
+
+  width: 13px;
+  height: 7px;
+
+  border-radius: 100% 0 100% 0;
+
+  background: linear-gradient(
+    135deg,
+    #ff9b78,
+    #a62c42
+  );
+
+  box-shadow:
+    0 0 8px rgba(255, 95, 85, 0.25);
+
+  opacity: 0;
+
+  animation: ridgeLeafDrift 17s linear infinite;
+}
+
+.course-two-leaves span:nth-child(1) {
+  top: 22%;
+  animation-delay: 0s;
+}
+
+.course-two-leaves span:nth-child(2) {
+  top: 42%;
+  animation-delay: 5s;
+}
+
+.course-two-leaves span:nth-child(3) {
+  top: 65%;
+  animation-delay: 9s;
+}
+
+.course-two-leaves span:nth-child(4) {
+  top: 32%;
+  animation-delay: 12s;
+}
+
+.course-two-leaves span:nth-child(5) {
+  top: 78%;
+  animation-delay: 3s;
+}
+
+.course-two-leaves span:nth-child(6) {
+  top: 53%;
+  animation-delay: 7s;
+}
+
+@keyframes ridgeLeafDrift {
+  0% {
+    opacity: 0;
+    transform: translateX(0) translateY(0) rotate(0deg);
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateX(55vw) translateY(35px) rotate(220deg);
+  }
+
+  90% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(115vw) translateY(-25px) rotate(500deg);
+  }
+}
+
+/* =========================================
+   LAYER 8 — ADDITIONAL CRYSTAL ATMOSPHERE
+========================================= */
+
+.course-two-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+
+  background:
+    radial-gradient(
+      circle at 22% 30%,
+      rgba(255, 110, 115, 0.12) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 76% 55%,
+      rgba(255, 180, 140, 0.1) 0 2px,
+      transparent 3px
+    );
+
+  background-size:
+    300px 300px,
+    370px 370px;
+
+  animation: ridgeAtmosphereDrift 24s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes ridgeAtmosphereDrift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: 0 -280px, 110px -340px;
+  }
+}
+
+/* =========================================
+   COURSE HEADER
+========================================= */
+
+.course-two-header {
+  position: absolute;
+  top: 5%;
+  left: 0;
+
+  z-index: 8;
+
+  width: 100%;
+  padding: 0 15px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+  pointer-events: none;
+}
+
+.course-two-eyebrow {
+  margin-bottom: 10px;
+
+  color: #ffb5a4;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 5px;
+
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.course-two-header h1 {
+  margin: 0;
+
+  color: #fff0df;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: 2px;
+
+  text-shadow:
+    0 0 15px rgba(255, 95, 100, 0.45),
+    0 3px 15px rgba(0, 0, 0, 0.8);
+}
+
+.course-two-header p {
+  margin-top: 10px;
+
+  color: #f1c9c5;
+
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* =========================================
+   TEST / COMPLETION PANELS
+========================================= */
+
+.course-two-test-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  z-index: 9;
+
+  transform: translate(-50%, -50%);
+
+  width: min(90%, 540px);
+  padding: 40px 32px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(57, 28, 43, 0.97),
+      rgba(23, 12, 25, 0.99)
+    );
+
+  border: 1px solid rgba(255, 150, 145, 0.65);
+  border-radius: 16px;
+
+  box-shadow:
+    0 0 0 4px rgba(150, 45, 65, 0.18),
+    0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+.course-two-panel-icon {
+  display: block;
+
+  margin-bottom: 15px;
+
+  color: #ffc0a1;
+  font-size: 2rem;
+}
+
+.course-two-panel-label {
+  color: #ffb0a5;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+
+  margin-bottom: 12px;
+}
+
+.course-two-test-panel h2 {
+  margin: 0 0 15px;
+
+  color: #fff0df;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+}
+
+.course-two-test-panel p {
+  color: #ead5d7;
+
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.course-two-test-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.course-two-test-actions button {
+  padding: 11px 18px;
+
+  color: #f8e9e8;
+
+  background: #462936;
+
+  border: 1px solid #b56b79;
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 0.85rem;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.course-two-test-actions button:hover {
+  transform: translateY(-2px);
+  background: #623746;
+}
+
+.course-two-test-actions .course-two-primary {
+  color: white;
+
+  background: linear-gradient(
+    135deg,
+    #c34d5c,
+    #802c49
+  );
+
+  border-color: #ffb1a2;
+}
+
+.course-two-test-actions .course-two-primary:hover {
+  background: linear-gradient(
+    135deg,
+    #dc6570,
+    #9d3c59
+  );
+}
+
+/* =========================================
+   GAMEPLAY STAGE
+========================================= */
+
+.course-two-game-stage {
+  position: absolute;
+  inset: 0;
+
+  z-index: 9;
+
+  width: 100%;
+  height: 100%;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background: rgba(20, 9, 19, 0.95);
+}
+
+/* =========================================
+   VICTORY / CELEBRATION PANEL
+========================================= */
+
+.course-two-victory-panel {
+  z-index: 10;
+
+  animation: courseTwoVictoryAppear 0.7s ease-out both;
+}
+
+.course-two-victory-panel h2 {
+  margin: 20px 0 12px;
+
+  color: #fff0df;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 500;
+
+  text-shadow:
+    0 0 16px rgba(255, 150, 140, 0.35);
+}
+
+.course-two-victory-panel p {
+  color: #ead5d7;
+
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+/* =========================================
+   COURSE TWO MEDAL
+========================================= */
+
+.course-two-medal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 112px;
+  height: 112px;
+
+  margin: 22px auto 0;
+
+  color: #fff0bd;
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #ffe6c7,
+      #ff9b87 38%,
+      #bd455c 72%,
+      #5d243e
+    );
+
+  border: 3px solid rgba(255, 216, 175, 0.9);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 6px rgba(255, 140, 130, 0.12),
+    0 0 25px rgba(255, 100, 105, 0.55),
+    inset 0 0 15px rgba(255, 255, 255, 0.35);
+
+  text-shadow:
+    0 2px 10px rgba(90, 25, 50, 0.7);
+}
+
+.course-two-medal span {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.course-two-medal small {
+  margin-top: 5px;
+
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   VICTORY ANIMATION
+========================================= */
+
+@keyframes courseTwoVictoryAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 992px) {
+  .course-two-background {
+    background-position: 55% center;
+  }
+
+  .course-two-mist span {
+    filter: blur(18px);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .course-two-background {
+    background-position: 52% center;
+    animation-duration: 45s;
+  }
+
+  .course-two-particles {
+    opacity: 0.7;
+  }
+
+  .course-two-mist span {
+    width: 75vw;
+    height: 13vh;
+    filter: blur(16px);
+  }
+
+  .course-two-embers span {
+    width: 3px;
+    height: 3px;
+  }
+
+  .course-two-leaves span {
+    width: 10px;
+    height: 6px;
+  }
+
+  .course-two-header {
+    top: 4%;
+  }
+
+  .course-two-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+  }
+
+  .course-two-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .course-two-header p {
+    font-size: 0.7rem;
+  }
+
+  .course-two-test-panel {
+    padding: 30px 20px;
+  }
+
+  .course-two-test-panel h2 {
+    font-size: 1.5rem;
+  }
+
+  .course-two-test-actions {
+    flex-direction: column;
+  }
+
+  .course-two-test-actions button {
+    width: 100%;
+  }
+
+  .course-two-medal {
+    width: 92px;
+    height: 92px;
+  }
+
+  .course-two-victory-panel h2 {
+    font-size: 1.7rem;
+  }
+
+  .course-two-victory-panel p {
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================
+   SHORT SCREENS
+========================================= */
+
+@media (max-height: 600px) {
+  .course-two-header {
+    top: 2%;
+  }
+
+  .course-two-header h1 {
+    font-size: 2rem;
+  }
+
+  .course-two-header p {
+    margin-top: 4px;
+  }
+
+  .course-two-victory-panel {
+    padding: 22px 26px;
+  }
+
+  .course-two-medal {
+    width: 76px;
+    height: 76px;
+  }
+
+  .course-two-victory-panel h2 {
+    margin-top: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .course-two-background,
+  .course-two-glow,
+  .course-two-particles,
+  .course-two-mist span,
+  .course-two-embers span,
+  .course-two-leaves span,
+  .course-two-atmosphere,
+  .course-two-victory-panel {
+    animation: none !important;
+  }
+}

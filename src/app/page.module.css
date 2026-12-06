@@ -1,150 +1,929 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
 
-  --text-primary: #000;
-  --text-secondary: #666;
+/* =========================================
+   MAIN OPENING
+========================================= */
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+.opening {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050611;
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* =========================================
+   DEDICATION SCREEN
+========================================= */
+
+.dedication {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
 
   display: flex;
-  flex: 1;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+
+  background: #03040a;
+  color: #ffffff;
+
+  animation: dedicationReveal 1.8s ease both;
 }
 
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+.dedicationFadeOut {
+  animation: dedicationFadeOut 1.2s ease forwards;
+  pointer-events: none;
 }
 
-.intro {
+.dedicationContent {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
+
+  gap: 20px;
+  padding: 24px;
+
+  text-align: center;
+}
+
+.dedicationLabel {
+  color: #aaa2c9;
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+
+  animation: textReveal 1.5s ease both;
+}
+
+.dedicationContent h1 {
+  margin: 0;
+
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.dedicationContent p {
+  margin: 0;
+
+  color: #c9b4ff;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.dedicationLine {
+  width: 55px;
+  height: 1px;
+
+  margin-top: 12px;
+
+  background: #a991ee;
+
+  animation: lineExpand 1.5s ease 0.8s both;
+}
+
+
+/* =========================================
+   SKIP INTRO BUTTON
+========================================= */
+
+.skipButton {
+  position: absolute;
+  right: 40px;
+  bottom: 35px;
+
+  z-index: 25;
+
+  padding: 11px 19px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.75);
+
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+
   cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  transition: all 0.3s ease;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.skipButton span {
+  margin-left: 8px;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.skipButton:hover {
+  background: rgba(177, 151, 255, 0.15);
+  border-color: #b9a4ff;
+  color: #ffffff;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+
+/* =========================================
+   TITLE SCREEN
+========================================= */
+
+.titleScreen {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  min-height: 100svh;
+
+  overflow: hidden;
+  padding: 40px 20px;
+
+  animation: titleReveal 2s ease both;
+}
+
+
+/* =========================================
+   BACKGROUND IMAGE
+
+   File:
+   public/images/backgrounds/
+   celestial-golf-world.png
+========================================= */
+
+.worldBackground {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+
+  background-image: url("/images/backgrounds/celestial-golf-world.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.worldShade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 25, 0.32) 0%,
+      rgba(8, 5, 32, 0.12) 35%,
+      rgba(8, 5, 30, 0.25) 70%,
+      rgba(5, 5, 20, 0.48) 100%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 20%,
+      rgba(5, 5, 25, 0.22) 100%
+    );
+}
+
+
+/* =========================================
+   STARS
+========================================= */
+
+.stars {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(
+      2px 2px at 10% 20%,
+      #ffffff 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 30% 70%,
+      #ffffff 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 2px at 50% 40%,
+      #c9c9ff 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 70% 15%,
+      #ffffff 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 2px at 85% 60%,
+      #ffffff 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1px 1px at 20% 85%,
+      #c9c9ff 50%,
+      transparent 100%
+    );
+
+  background-size: 450px 450px;
+
+  opacity: 0.6;
+
+  animation: starDrift 100s linear infinite;
+}
+
+.ambientGlow {
+  position: absolute;
+  bottom: -350px;
+  left: 50%;
+
+  width: 600px;
+  height: 500px;
+
+  z-index: -1;
+
+  transform: translateX(-50%);
+
+  background: rgba(133, 94, 255, 0.32);
+  filter: blur(130px);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+/* =========================================
+   SHOOTING STARS
+========================================= */
+
+.shootingStar,
+.shootingStarTwo {
+  position: absolute;
+
+  width: 130px;
+  height: 2px;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.9),
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(183, 174, 255, 0.9);
+
+  opacity: 0;
+}
+
+.shootingStar {
+  top: 18%;
+  left: 65%;
+
+  transform: rotate(-35deg);
+
+  animation: shootingStar 8s ease-in-out 2s infinite;
+}
+
+.shootingStarTwo {
+  top: 38%;
+  left: 15%;
+
+  transform: rotate(-35deg);
+
+  animation: shootingStar 11s ease-in-out 6s infinite;
+}
+
+
+/* =========================================
+   FLOATING CRYSTALS
+========================================= */
+
+.crystal {
+  position: absolute;
+
+  width: 75px;
+  height: 110px;
+
+  border: 1px solid rgba(220, 205, 255, 0.5);
+
+  background: linear-gradient(
+    135deg,
+    rgba(186, 162, 255, 0.25),
+    rgba(75, 124, 255, 0.08),
+    rgba(198, 178, 255, 0.22)
+  );
+
+  clip-path: polygon(
+    50% 0%,
+    100% 25%,
+    85% 80%,
+    50% 100%,
+    15% 80%,
+    0% 25%
+  );
+
+  filter: drop-shadow(
+    0 0 18px rgba(149, 116, 255, 0.75)
+  );
+
+  opacity: 0.7;
+
+  pointer-events: none;
+
+  animation: crystalFloat 7s ease-in-out infinite;
+}
+
+.crystalOne {
+  top: 25%;
+  left: 13%;
+
+  transform: rotate(20deg);
+}
+
+.crystalTwo {
+  top: 38%;
+  right: 13%;
+
+  width: 55px;
+  height: 85px;
+
+  animation-delay: -2s;
+}
+
+.crystalThree {
+  bottom: 15%;
+  left: 25%;
+
+  width: 35px;
+  height: 55px;
+
+  opacity: 0.4;
+
+  animation-delay: -4s;
+}
+
+.crystalFour {
+  top: 12%;
+  right: 30%;
+
+  width: 25px;
+  height: 40px;
+
+  opacity: 0.4;
+
+  animation-delay: -3s;
+}
+
+
+/* =========================================
+   TITLE CONTENT
+========================================= */
+
+.titleContent {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 900px;
+
+  gap: 24px;
+
+  text-align: center;
+
+  animation: contentReveal 2s ease both;
+}
+
+.eyebrow {
+  color: #e0d7ff;
+
+  font-family: Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+
+  letter-spacing: 0.4em;
+
+  text-shadow: 0 0 12px rgba(15, 5, 35, 0.9);
+}
+
+
+/* =========================================
+   TITLE EMBLEM
+========================================= */
+
+.titleEmblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 78px;
+  height: 78px;
+
+  border: 1px solid rgba(225, 210, 255, 0.8);
+  border-radius: 50%;
+
+  background: rgba(12, 8, 35, 0.25);
+
+  color: #ffffff;
+  font-size: 2.5rem;
+
+  box-shadow:
+    0 0 25px rgba(160, 125, 255, 0.3),
+    inset 0 0 20px rgba(160, 125, 255, 0.15);
+
+  animation: emblemGlow 4s ease-in-out infinite alternate;
+}
+
+
+/* =========================================
+   MAIN TITLE
+========================================= */
+
+.titleContent h1 {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  font-weight: 400;
+
+  letter-spacing: 0.13em;
+  line-height: 1.1;
+
+  text-shadow:
+    0 0 15px rgba(20, 10, 40, 0.8),
+    0 0 35px rgba(180, 154, 255, 0.45);
+}
+
+.titleContent h1 span {
+  margin-top: 15px;
+
+  color: #d4baff;
+
+  font-size: 0.56em;
+  letter-spacing: 0.3em;
+
+  text-shadow:
+    0 0 15px rgba(20, 10, 40, 0.9),
+    0 0 25px rgba(180, 154, 255, 0.5);
+}
+
+
+/* =========================================
+   TITLE DIVIDER
+========================================= */
+
+.titleDivider {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  margin-top: 5px;
+
+  color: #e4d3ff;
+  font-size: 0.9rem;
+}
+
+.titleDivider span {
+  width: 65px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d0b6ff
+  );
+}
+
+.titleDivider span:last-child {
+  transform: rotate(180deg);
+}
+
+
+/* =========================================
+   SUBTITLE
+========================================= */
+
+.subtitle {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+
+  text-shadow: 0 0 12px rgba(10, 5, 30, 1);
+}
+
+
+/* =========================================
+   PLAY BUTTON
+========================================= */
+
+.playButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  min-width: 245px;
+  margin-top: 22px;
+
+  padding: 17px 28px;
+
+  border: 1px solid rgba(225, 205, 255, 0.85);
+  border-radius: 3px;
+
+  background: rgba(35, 20, 75, 0.55);
+  color: #ffffff;
+
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+
+  transition: all 0.4s ease;
+}
+
+.playButton:hover {
+  background: rgba(151, 117, 230, 0.45);
+
+  border-color: #ffffff;
+
+  box-shadow:
+    0 0 25px rgba(163, 129, 255, 0.5),
+    inset 0 0 20px rgba(163, 129, 255, 0.2);
+
+  transform: translateY(-3px);
+}
+
+.playArrow {
+  font-size: 1.1rem;
+
+  transition: transform 0.3s ease;
+}
+
+.playButton:hover .playArrow {
+  transform: translateX(6px);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footerText {
+  margin-top: 25px;
+
+  color: rgba(235, 225, 255, 0.8);
+
+  font-family: Arial, sans-serif;
+  font-size: 0.58rem;
+
+  letter-spacing: 0.25em;
+
+  text-shadow: 0 0 10px rgba(10, 5, 30, 1);
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes dedicationReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+@keyframes dedicationFadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    letter-spacing: 0.6em;
   }
 
-  .intro {
+  to {
+    opacity: 1;
+    letter-spacing: 0.35em;
+  }
+}
+
+@keyframes lineExpand {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+
+  to {
+    width: 55px;
+    opacity: 1;
+  }
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes contentReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes starDrift {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(-225px, 225px);
+  }
+}
+
+@keyframes crystalFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -22px;
+  }
+}
+
+@keyframes emblemGlow {
+  from {
+    box-shadow:
+      0 0 15px rgba(160, 125, 255, 0.2),
+      inset 0 0 10px rgba(160, 125, 255, 0.1);
+  }
+
+  to {
+    box-shadow:
+      0 0 35px rgba(160, 125, 255, 0.55),
+      inset 0 0 20px rgba(160, 125, 255, 0.25);
+  }
+}
+
+@keyframes shootingStar {
+  0%, 75%, 100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+
+  78% {
+    opacity: 1;
+  }
+
+  88% {
+    opacity: 0;
+    translate: -250px 150px;
+  }
+}
+
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .titleContent {
+    gap: 20px;
+  }
+
+  .titleEmblem {
+    width: 68px;
+    height: 68px;
+  }
+
+  .titleContent h1 {
+    font-size: clamp(3rem, 9vw, 4.8rem);
+    letter-spacing: 0.1em;
+  }
+
+  .titleContent h1 span {
+    letter-spacing: 0.2em;
+  }
+
+  .subtitle {
+    max-width: 340px;
+    font-size: 0.82rem;
+  }
+
+  .crystalOne {
+    left: 5%;
+    top: 20%;
+    scale: 0.75;
+  }
+
+  .crystalTwo {
+    right: 5%;
+    top: 32%;
+    scale: 0.8;
+  }
+
+  .crystalThree {
+    bottom: 12%;
+    left: 12%;
+  }
+
+  .crystalFour {
+    right: 15%;
+    top: 12%;
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+  .titleScreen {
+    padding: 25px 18px;
+  }
+
+  .worldBackground {
+    background-position: center center;
+  }
+
+  .titleContent {
+    gap: 19px;
+  }
+
+  .eyebrow {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+  }
+
+  .titleEmblem {
+    width: 58px;
+    height: 58px;
+
+    font-size: 2rem;
+  }
+
+  .titleContent h1 {
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+    letter-spacing: 0.07em;
+  }
+
+  .titleContent h1 span {
+    margin-top: 12px;
+
+    font-size: 0.48em;
+    letter-spacing: 0.17em;
+  }
+
+  .titleDivider {
+    gap: 12px;
+  }
+
+  .titleDivider span {
+    width: 45px;
+  }
+
+  .subtitle {
+    max-width: 280px;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .playButton {
+    min-width: 220px;
+
+    margin-top: 12px;
+    padding: 15px 20px;
+
+    font-size: 0.7rem;
+  }
+
+  .footerText {
+    margin-top: 15px;
+
+    font-size: 0.48rem;
+    letter-spacing: 0.16em;
+  }
+
+  .crystal {
+    opacity: 0.5;
+  }
+
+  .crystalOne {
+    top: 17%;
+    left: -2%;
+    scale: 0.55;
+  }
+
+  .crystalTwo {
+    top: 30%;
+    right: -3%;
+    scale: 0.6;
+  }
+
+  .crystalThree {
+    bottom: 10%;
+    left: 5%;
+    scale: 0.65;
+  }
+
+  .crystalFour {
+    top: 10%;
+    right: 12%;
+    scale: 0.55;
+  }
+
+  .dedicationContent {
     gap: 16px;
   }
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+  .dedicationLabel {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+  }
+
+  .skipButton {
+    right: 20px;
+    bottom: 25px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+
+/* =========================================
+   SHORT SCREEN ADJUSTMENTS
+========================================= */
+
+@media (max-height: 650px) and (min-width: 481px) {
+  .titleContent {
+    gap: 14px;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .titleEmblem {
+    width: 55px;
+    height: 55px;
+    font-size: 1.8rem;
   }
-}
 
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
+  .titleContent h1 {
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+  }
+
+  .playButton {
+    margin-top: 8px;
+    padding: 13px 24px;
+  }
+
+  .footerText {
+    margin-top: 10px;
+  }
 }

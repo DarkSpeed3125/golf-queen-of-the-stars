@@ -1,69 +1,153 @@
-import Image from "next/image";
+
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
 
+type OpeningPhase = "dedication" | "fading" | "title";
+
 export default function Home() {
+  const [phase, setPhase] = useState<OpeningPhase>("dedication");
+  const router = useRouter();
+
+  // Cinematic dedication sequence
+  useEffect(() => {
+    if (phase !== "dedication") return;
+
+    const fadeTimer = window.setTimeout(() => {
+      setPhase("fading");
+    }, 5200);
+
+    return () => window.clearTimeout(fadeTimer);
+  }, [phase]);
+
+  // Wait for the dedication to completely disappear
+  useEffect(() => {
+    if (phase !== "fading") return;
+
+    const titleTimer = window.setTimeout(() => {
+      setPhase("title");
+    }, 1200);
+
+    return () => window.clearTimeout(titleTimer);
+  }, [phase]);
+
+  // Skip the cinematic introduction
+  const skipIntro = () => {
+    setPhase("title");
+  };
+
+  // Navigate to the separate map page
+  const startAdventure = () => {
+    router.push("/map");
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+    <main className={styles.opening}>
+
+      {/* =====================================
+          DEDICATION SCREEN
+      ===================================== */}
+
+      {phase !== "title" && (
+        <section
+          className={`${styles.dedication} ${
+            phase === "fading" ? styles.dedicationFadeOut : ""
+          }`}
+        >
+          <div className={styles.dedicationContent}>
+            <span className={styles.dedicationLabel}>
+              A SPECIAL CELEBRATION
+            </span>
+
+            <h1>Dedicated to Andi</h1>
+
+            <p>Happy Birthday!</p>
+
+            <div className={styles.dedicationLine} />
+          </div>
+
+          {phase === "dedication" && (
+            <button
+              className={styles.skipButton}
+              onClick={skipIntro}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+              SKIP INTRO <span>→</span>
+            </button>
+          )}
+        </section>
+      )}
+
+      {/* =====================================
+          CELESTIAL TITLE SCREEN
+      ===================================== */}
+
+      {phase === "title" && (
+        <section className={styles.titleScreen}>
+
+          {/* Background image */}
+          <div className={styles.worldBackground} />
+
+          {/* Dark overlay for readability */}
+          <div className={styles.worldShade} />
+
+          {/* Atmospheric effects */}
+          <div className={styles.stars} />
+          <div className={styles.ambientGlow} />
+
+          {/* Shooting stars */}
+          <div className={styles.shootingStar} />
+          <div className={styles.shootingStarTwo} />
+
+          {/* Floating crystals */}
+          <div className={`${styles.crystal} ${styles.crystalOne}`} />
+          <div className={`${styles.crystal} ${styles.crystalTwo}`} />
+          <div className={`${styles.crystal} ${styles.crystalThree}`} />
+          <div className={`${styles.crystal} ${styles.crystalFour}`} />
+
+          {/* Main title */}
+          <div className={styles.titleContent}>
+
+            <span className={styles.eyebrow}>
+              AN EXTRAORDINARY JOURNEY AWAITS
+            </span>
+
+            <div className={styles.titleEmblem}>
+              ✧
+            </div>
+
+            <h1>
+              BEYOND
+              <span>THE FAIRWAY</span>
+            </h1>
+
+            <div className={styles.titleDivider}>
+              <span />
+              ✦
+              <span />
+            </div>
+
+            <p className={styles.subtitle}>
+              Four challenges. One extraordinary adventure.
+            </p>
+
+            <button
+              className={styles.playButton}
+              onClick={startAdventure}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+              <span>Begin Your Journey</span>
+              <span className={styles.playArrow}>→</span>
+            </button>
+
+            <span className={styles.footerText}>
+              A CELESTIAL GOLF ADVENTURE
+            </span>
+
+          </div>
+        </section>
+      )}
+
+    </main>
   );
 }

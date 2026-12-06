@@ -1,0 +1,1225 @@
+
+/* =========================================
+   CELESTIAL TOURNAMENT MAP
+========================================= */
+
+.mapPage {
+  --gold: #f6d78b;
+  --gold-bright: #fff0bd;
+  --purple: #b99aff;
+  --blue: #8bcaff;
+  --ink: #100d24;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  width: 100%;
+  padding: 45px 5% 28px;
+  overflow: hidden;
+  color: #fff8ed;
+  background: var(--ink);
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.mapBackground {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  background-image: url("/images/backgrounds/CelestialMap.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.03);
+  animation: mapBackgroundDrift 45s ease-in-out infinite alternate;
+}
+
+@keyframes mapBackgroundDrift {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: scale(1.1) translate3d(-0.7%, -0.5%, 0);
+  }
+}
+
+.mapVignette {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(11, 8, 33, 0.38),
+      rgba(14, 9, 35, 0.08) 42%,
+      rgba(10, 8, 28, 0.55)
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 25%,
+      rgba(8, 5, 24, 0.4) 100%
+    );
+}
+
+.mapGlow {
+  position: fixed;
+  inset: -20%;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 25% 45%,
+      rgba(144, 104, 255, 0.2),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 75% 65%,
+      rgba(255, 204, 137, 0.16),
+      transparent 35%
+    );
+  animation: mapGlowPulse 10s ease-in-out infinite alternate;
+}
+
+@keyframes mapGlowPulse {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================
+   AMBIENT STARS
+========================================= */
+
+.mapStars {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(circle, #fff4cf 1px, transparent 2px),
+    radial-gradient(circle, #b8caff 1px, transparent 2px),
+    radial-gradient(circle, #e5baff 1px, transparent 2px);
+  background-size: 150px 150px, 210px 210px, 280px 280px;
+  background-position: 0 0, 70px 40px, 130px 100px;
+  animation: mapStarDrift 65s linear infinite;
+}
+
+@keyframes mapStarDrift {
+  to {
+    background-position: 150px -150px, -140px -170px, 410px -180px;
+  }
+}
+
+.mapShootingStars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mapShootingStars::before,
+.mapShootingStars::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  border-radius: 50%;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 220, 150, 0.9)
+  );
+  box-shadow: 0 0 12px rgba(255, 230, 170, 0.8);
+  transform: rotate(-35deg);
+  animation: mapShootingStar 9s ease-in infinite;
+}
+
+.mapShootingStars::before {
+  top: 18%;
+  left: 15%;
+}
+
+.mapShootingStars::after {
+  top: 48%;
+  right: 8%;
+  animation-delay: 4.5s;
+}
+
+@keyframes mapShootingStar {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-35deg);
+  }
+
+  5% {
+    opacity: 1;
+  }
+
+  15% {
+    opacity: 0;
+    transform: translate3d(250px, 170px, 0) rotate(-35deg);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.mapAtmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 222, 169, 0.045) 50%,
+    transparent 80%
+  );
+  background-size: 250% 100%;
+  animation: mapLightSweep 20s ease-in-out infinite;
+}
+
+@keyframes mapLightSweep {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -150% 0;
+  }
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.mapHeader {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+  margin: 0 auto 35px;
+  animation: mapHeaderEnter 1s ease both;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(255, 221, 155, 0.5);
+}
+
+.mapHeader h1 {
+  margin: 0;
+  color: #fff5df;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    0 0 25px rgba(255, 220, 155, 0.4);
+}
+
+.headerSubtitle {
+  margin: 12px 0 0;
+  color: rgba(255, 240, 218, 0.9);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+@keyframes mapHeaderEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.mapLayout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  align-items: stretch;
+  gap: 28px;
+  width: 100%;
+  max-width: 1550px;
+  margin: 0 auto;
+}
+
+.courseMap {
+  position: relative;
+  min-width: 0;
+  min-height: 690px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 222, 166, 0.28);
+  border-radius: 26px;
+  background: rgba(15, 11, 42, 0.24);
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.2),
+    inset 0 0 60px rgba(160, 137, 255, 0.08);
+  backdrop-filter: blur(3px);
+}
+
+/* =========================================
+   COURSE ROUTE
+========================================= */
+
+.mapRoute {
+  position: absolute;
+  inset: 0;
+}
+
+.routeLine {
+  position: absolute;
+  left: 22%;
+  top: 17%;
+  width: 55%;
+  height: 65%;
+  border: 3px dashed rgba(255, 220, 155, 0.7);
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  transform: rotate(27deg);
+  filter: drop-shadow(0 0 7px rgba(255, 215, 133, 0.8));
+  opacity: 0.8;
+  animation: routeGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes routeGlow {
+  from {
+    opacity: 0.4;
+    filter: drop-shadow(0 0 4px rgba(255, 215, 133, 0.5));
+  }
+
+  to {
+    opacity: 0.95;
+    filter: drop-shadow(0 0 12px rgba(255, 215, 133, 0.9));
+  }
+}
+
+/* =========================================
+   COURSE MARKERS
+========================================= */
+
+.courseMarker {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 190px;
+  min-height: 128px;
+  padding: 14px 12px;
+  border: 1px solid rgba(255, 230, 180, 0.65);
+  border-radius: 18px;
+  color: #fff7e7;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    rgba(41, 30, 80, 0.94),
+    rgba(14, 12, 42, 0.94)
+  );
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(192, 159, 255, 0.2),
+    inset 0 0 18px rgba(255, 255, 255, 0.06);
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.courseMarker:not(:disabled) {
+  cursor: pointer;
+}
+
+.courseMarker:not(:disabled):hover {
+  transform: translate(-50%, -50%) scale(1.07);
+  border-color: var(--gold-bright);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(255, 220, 150, 0.45),
+    inset 0 0 22px rgba(255, 255, 255, 0.1);
+}
+
+.courseMarker:focus-visible {
+  outline: 3px solid var(--gold-bright);
+  outline-offset: 5px;
+}
+
+.markerIcon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(255, 231, 180, 0.7);
+  border-radius: 50%;
+  color: var(--gold-bright);
+  background: rgba(255, 220, 155, 0.12);
+  font-size: 1.15rem;
+  box-shadow: 0 0 15px rgba(255, 220, 155, 0.2);
+}
+
+.markerName {
+  color: #fff1cf;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.markerSubtitle {
+  color: rgba(255, 240, 219, 0.75);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.unlocked {
+  animation: markerFloat 5s ease-in-out infinite;
+}
+
+.unlocked:nth-of-type(2) {
+  animation-delay: -1.5s;
+}
+
+.unlocked:nth-of-type(3) {
+  animation-delay: -3s;
+}
+
+.unlocked:nth-of-type(4) {
+  animation-delay: -2s;
+}
+
+@keyframes markerFloat {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -7px;
+  }
+}
+
+.locked {
+  opacity: 0.66;
+  filter: saturate(0.55);
+  border-color: rgba(174, 169, 196, 0.35);
+  background: linear-gradient(
+    145deg,
+    rgba(28, 25, 51, 0.92),
+    rgba(12, 11, 30, 0.95)
+  );
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  cursor: not-allowed;
+}
+
+.locked .markerIcon {
+  color: #c1bfd0;
+  border-color: rgba(200, 195, 220, 0.3);
+  background: rgba(200, 195, 220, 0.08);
+}
+
+.completed {
+  border-color: rgba(255, 224, 148, 0.95);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.35),
+    0 0 30px rgba(255, 220, 145, 0.3),
+    inset 0 0 20px rgba(255, 226, 166, 0.1);
+}
+
+.completed .markerIcon {
+  color: #172b23;
+  background: linear-gradient(135deg, #fff0bd, #d4a84e);
+  border-color: #fff2cb;
+  font-weight: 900;
+}
+
+.completedBadge {
+  position: absolute;
+  top: -20px;
+  right: -18px;
+  width: 48px;
+  height: 48px;
+  padding: 3px;
+  border-radius: 50%;
+  background: rgba(255, 231, 183, 0.95);
+  box-shadow: 0 0 20px rgba(255, 224, 148, 0.65);
+}
+
+.completedBadge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* =========================================
+   COURSE POSITIONS
+========================================= */
+
+.meadow {
+  left: 19%;
+  top: 74%;
+}
+
+.ridge {
+  left: 43%;
+  top: 48%;
+}
+
+.divide {
+  left: 68%;
+  top: 28%;
+}
+
+.summit {
+  left: 79%;
+  top: 76%;
+}
+
+/* =========================================
+   TROPHY COLLECTION
+========================================= */
+
+.trophyPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 20px;
+  border: 1px solid rgba(255, 224, 164, 0.42);
+  border-radius: 25px;
+  background: linear-gradient(
+    155deg,
+    rgba(31, 23, 66, 0.94),
+    rgba(13, 11, 37, 0.94)
+  );
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(169, 139, 255, 0.13),
+    inset 0 0 30px rgba(255, 225, 170, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+.trophyHeader {
+  width: 100%;
+  text-align: center;
+}
+
+.trophyHeader h2 {
+  margin: 0;
+  color: #fff0cf;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.trophyHeader > p:last-child {
+  margin: 9px 0 20px;
+  color: rgba(255, 240, 220, 0.7);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+.badgeCollection {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.trophyItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: rgba(255, 243, 223, 0.85);
+  font-size: 0.65rem;
+  text-align: center;
+}
+
+.badgeFrame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 85px;
+  padding: 5px;
+  border: 1px solid rgba(255, 221, 160, 0.3);
+  border-radius: 16px;
+  background: rgba(8, 7, 26, 0.65);
+  box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.04);
+}
+
+.badgeFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.trophyItem.unearned .badgeFrame {
+  border-style: dashed;
+  border-color: rgba(180, 174, 206, 0.35);
+  color: rgba(225, 216, 242, 0.4);
+  font-size: 2rem;
+}
+
+.trophyItem.unearned {
+  opacity: 0.55;
+  filter: grayscale(0.75);
+}
+
+.trophyItem.earned .badgeFrame {
+  border-color: rgba(255, 224, 155, 0.8);
+  box-shadow:
+    0 0 20px rgba(255, 220, 145, 0.18),
+    inset 0 0 15px rgba(255, 230, 180, 0.08);
+}
+
+/* =========================================
+   CRYSTAL CROWN
+========================================= */
+
+.crownDivider {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin: 25px 0 17px;
+  color: var(--gold);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+}
+
+.crownDivider span:first-child,
+.crownDivider span:last-child {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 218, 145, 0.7)
+  );
+}
+
+.crownDivider span:last-child {
+  transform: rotate(180deg);
+}
+
+.crownItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.crownFrame {
+  display: grid;
+  place-items: center;
+  width: 175px;
+  height: 130px;
+  padding: 5px;
+  border: 1px solid rgba(255, 220, 151, 0.35);
+  border-radius: 18px;
+  background: rgba(9, 7, 28, 0.55);
+  box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.04);
+}
+
+.crownFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.crownItem.unearned .crownFrame {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+
+.crownItem.unearned .crownFrame span {
+  color: #b7a8d8;
+  font-size: 4rem;
+}
+
+.crownItem h3 {
+  margin: 12px 0 0;
+  color: var(--gold-bright);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.crownItem p {
+  max-width: 230px;
+  margin: 6px 0 0;
+  color: rgba(255, 239, 218, 0.72);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   COLLECTION PROGRESS
+========================================= */
+
+.collectionProgress {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 25px;
+}
+
+.progressLabels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+  color: rgba(255, 241, 220, 0.75);
+  font-size: 0.68rem;
+}
+
+.progressLabels span:last-child {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.progressTrack {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9d7ae8, #f8d993);
+  box-shadow: 0 0 12px rgba(255, 219, 143, 0.55);
+  transition: width 0.6s ease;
+}
+
+/* =========================================
+   ROYAL CEREMONY SECTION
+========================================= */
+
+.ceremonySection {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  width: 100%;
+  max-width: 1550px;
+  margin: 28px auto 0;
+  padding: 25px 32px;
+  border: 1px solid rgba(255, 224, 158, 0.55);
+  border-radius: 20px;
+  background: linear-gradient(
+    110deg,
+    rgba(45, 32, 81, 0.92),
+    rgba(18, 15, 47, 0.94)
+  );
+  box-shadow: 0 0 30px rgba(255, 218, 145, 0.12);
+  animation: ceremonyReveal 0.8s ease both;
+}
+
+.ceremonySection h2 {
+  margin: 0;
+  color: var(--gold-bright);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.ceremonySection p:not(.eyebrow) {
+  margin: 8px 0 0;
+  color: rgba(255, 241, 222, 0.78);
+  font-size: 0.85rem;
+}
+
+@keyframes ceremonyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ceremonyButton {
+  flex-shrink: 0;
+  padding: 13px 25px;
+  border: 1px solid rgba(255, 241, 204, 0.8);
+  border-radius: 999px;
+  color: #352341;
+  background: linear-gradient(110deg, #f5d58e, #fff0c6);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(255, 215, 130, 0.2);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.ceremonyButton:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.mapFooter {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  max-width: 1550px;
+  margin: 25px auto 0;
+}
+
+.mapFooter p {
+  margin: 0;
+  color: rgba(255, 235, 208, 0.75);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.resetButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 210, 175, 0.35);
+  border-radius: 999px;
+  color: rgba(255, 225, 211, 0.85);
+  background: rgba(28, 16, 42, 0.7);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.resetButton span {
+  font-size: 1.1rem;
+}
+
+.resetButton:hover {
+  color: #fff;
+  border-color: rgba(255, 177, 163, 0.8);
+  background: rgba(104, 40, 60, 0.75);
+}
+
+/* =========================================
+   FIRST-TIME INTRODUCTION
+========================================= */
+
+.introOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  overflow-y: auto;
+  background: rgba(7, 5, 25, 0.78);
+  backdrop-filter: blur(12px);
+  animation: introFadeIn 0.8s ease both;
+}
+
+.introBackdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      rgba(151, 113, 255, 0.2),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 50% 90%,
+      rgba(255, 212, 138, 0.12),
+      transparent 45%
+    );
+}
+
+.introContent {
+  position: relative;
+  top: 250px;
+  z-index: 1;
+  width: min(100%, 1000px);
+  margin: auto;
+  text-align: center;
+  animation: introContentEnter 1s ease both;
+}
+
+.introEyebrow {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 15px rgba(255, 218, 145, 0.5);
+}
+
+.introContent > h2 {
+  margin: 0 0 28px;
+  color: #fff4d9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 500;
+  text-shadow: 0 0 30px rgba(208, 184, 255, 0.45);
+}
+
+@keyframes introFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes introContentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   LOADING STATE
+========================================= */
+
+.mapLoading {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  color: #fff0cf;
+  background: #100d24;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .mapPage {
+    padding-right: 3%;
+    padding-left: 3%;
+  }
+
+  .mapLayout {
+    grid-template-columns: minmax(0, 1fr) 285px;
+    gap: 18px;
+  }
+
+  .courseMap {
+    min-height: 620px;
+  }
+
+  .courseMarker {
+    width: 165px;
+    min-height: 118px;
+  }
+
+  .meadow {
+    left: 18%;
+  }
+
+  .ridge {
+    left: 43%;
+  }
+
+  .divide {
+    left: 70%;
+  }
+
+  .summit {
+    left: 80%;
+  }
+}
+
+@media (max-width: 850px) {
+  .mapLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .courseMap {
+    min-height: 650px;
+  }
+
+  .trophyPanel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 20px;
+  }
+
+  .trophyHeader {
+    grid-column: 1 / -1;
+  }
+
+  .badgeCollection {
+    grid-column: 1;
+  }
+
+  .crownDivider {
+    display: none;
+  }
+
+  .crownItem {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .collectionProgress {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .mapPage {
+    padding: 30px 14px 25px;
+  }
+
+  .mapHeader {
+    margin-bottom: 24px;
+  }
+
+  .mapHeader h1 {
+    font-size: 2.35rem;
+  }
+
+  .headerSubtitle {
+    max-width: 300px;
+    margin: 10px auto 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .courseMap {
+    min-height: 710px;
+    border-radius: 18px;
+  }
+
+  .courseMarker {
+    width: 145px;
+    min-height: 112px;
+    padding: 10px 8px;
+    border-radius: 14px;
+  }
+
+  .markerIcon {
+    width: 29px;
+    height: 29px;
+    font-size: 0.95rem;
+  }
+
+  .markerName {
+    font-size: 0.85rem;
+  }
+
+  .markerSubtitle {
+    font-size: 0.6rem;
+  }
+
+  .meadow {
+    left: 28%;
+    top: 78%;
+  }
+
+  .ridge {
+    left: 73%;
+    top: 57%;
+  }
+
+  .divide {
+    left: 28%;
+    top: 35%;
+  }
+
+  .summit {
+    left: 73%;
+    top: 14%;
+  }
+
+  .routeLine {
+    left: 15%;
+    top: 12%;
+    width: 70%;
+    height: 75%;
+    transform: rotate(-45deg);
+  }
+
+  .trophyPanel {
+    display: flex;
+    padding: 22px 15px;
+  }
+
+  .badgeCollection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .badgeFrame {
+    max-width: 95px;
+  }
+
+  .crownDivider {
+    display: flex;
+  }
+
+  .crownFrame {
+    width: 165px;
+    height: 120px;
+  }
+
+  .ceremonySection {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px 18px;
+    text-align: center;
+  }
+
+  .ceremonySection h2 {
+    font-size: 1.55rem;
+  }
+
+  .ceremonyButton {
+    width: 100%;
+  }
+
+  .mapFooter {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .mapFooter p {
+    font-size: 0.9rem;
+  }
+
+  .introOverlay {
+    padding: 14px;
+  }
+
+  .introContent > h2 {
+    font-size: 2.15rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .courseMap {
+    min-height: 650px;
+  }
+
+  .courseMarker {
+    width: 128px;
+    min-height: 105px;
+  }
+
+  .meadow {
+    left: 27%;
+  }
+
+  .ridge {
+    left: 73%;
+  }
+
+  .divide {
+    left: 27%;
+  }
+
+  .summit {
+    left: 73%;
+  }
+
+  .completedBadge {
+    width: 38px;
+    height: 38px;
+    right: -12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mapBackground,
+  .mapGlow,
+  .mapStars,
+  .mapShootingStars::before,
+  .mapShootingStars::after,
+  .mapAtmosphere,
+  .mapHeader,
+  .unlocked,
+  .routeLine,
+  .ceremonySection,
+  .introOverlay,
+  .introContent {
+    animation: none !important;
+  }
+
+  .courseMarker,
+  .ceremonyButton,
+  .resetButton,
+  .progressFill {
+    transition: none;
+  }
+}

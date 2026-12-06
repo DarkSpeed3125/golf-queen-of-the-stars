@@ -1,0 +1,1082 @@
+
+/* =========================================
+   ROYAL CEREMONY
+========================================= */
+
+.royal-ceremony {
+  --royal-gold: #f5d68d;
+  --royal-gold-bright: #fff2c7;
+  --royal-purple: #b99aff;
+  --royal-blue: #8fbcff;
+  --royal-dark: #130d2c;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 45px 24px 55px;
+  overflow: hidden;
+  color: #fff7eb;
+  background: var(--royal-dark);
+}
+
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
+
+.ceremony-background {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  pointer-events: none;
+  background-image: url("/images/backgrounds/RoyalCeremony.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.03);
+  animation: ceremonyBackgroundDrift 40s ease-in-out infinite alternate;
+}
+
+@keyframes ceremonyBackgroundDrift {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: scale(1.1) translate3d(-0.6%, -0.5%, 0);
+  }
+}
+
+/* =========================================
+   VIGNETTE
+========================================= */
+
+.ceremony-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 8, 35, 0.35),
+      rgba(17, 10, 42, 0.08) 35%,
+      rgba(13, 8, 33, 0.42) 100%
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 25%,
+      rgba(9, 5, 27, 0.42) 100%
+    );
+}
+
+/* =========================================
+   ROYAL LIGHTING
+========================================= */
+
+.ceremony-glow {
+  position: fixed;
+  inset: -20%;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(255, 224, 155, 0.25),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 20% 70%,
+      rgba(173, 131, 255, 0.19),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 85% 65%,
+      rgba(113, 163, 255, 0.16),
+      transparent 35%
+    );
+  animation: ceremonyGlowPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes ceremonyGlowPulse {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================
+   FLOATING STARS
+========================================= */
+
+.ceremony-stars {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(circle, #fff1c9 1px, transparent 2px),
+    radial-gradient(circle, #d6c5ff 1px, transparent 2px),
+    radial-gradient(circle, #ffffff 1px, transparent 2px);
+  background-size: 160px 160px, 220px 220px, 290px 290px;
+  background-position: 0 0, 65px 90px, 130px 35px;
+  animation: ceremonyStarDrift 60s linear infinite;
+}
+
+@keyframes ceremonyStarDrift {
+  to {
+    background-position: 160px -160px, -155px -130px, 420px -260px;
+  }
+}
+
+/* =========================================
+   CELESTIAL ATMOSPHERE
+========================================= */
+
+.ceremony-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 228, 177, 0.06) 50%,
+    transparent 80%
+  );
+  background-size: 250% 100%;
+  animation: ceremonyLightSweep 18s ease-in-out infinite;
+}
+
+@keyframes ceremonyLightSweep {
+  from {
+    background-position: 150% 0;
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+
+  to {
+    background-position: -150% 0;
+    opacity: 0.35;
+  }
+}
+
+/* =========================================
+   CELESTIAL RINGS
+========================================= */
+
+.ceremony-rings {
+  position: fixed;
+  top: 24%;
+  left: 50%;
+  z-index: -2;
+  width: min(65vw, 750px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  border: 1px solid rgba(255, 223, 159, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 35px rgba(255, 219, 143, 0.08),
+    inset 0 0 35px rgba(255, 219, 143, 0.05);
+  transform: translate(-50%, -50%) rotateX(65deg);
+  animation: ceremonyRingRotation 75s linear infinite;
+}
+
+.ceremony-rings::before,
+.ceremony-rings::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(202, 177, 255, 0.2);
+  border-radius: 50%;
+}
+
+.ceremony-rings::before {
+  transform: rotate(55deg) scaleX(1.35);
+}
+
+.ceremony-rings::after {
+  inset: 24%;
+  border-color: rgba(255, 222, 153, 0.22);
+  transform: rotate(-55deg) scaleX(1.4);
+}
+
+@keyframes ceremonyRingRotation {
+  from {
+    transform: translate(-50%, -50%) rotateX(65deg) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotateX(65deg) rotate(360deg);
+  }
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.ceremony-header {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0 auto 35px;
+  text-align: center;
+  animation: ceremonyHeaderEnter 1s ease both;
+}
+
+.ceremony-eyebrow {
+  margin: 0 0 10px;
+  color: var(--royal-gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-shadow: 0 0 16px rgba(255, 218, 145, 0.65);
+}
+
+.ceremony-header h1 {
+  margin: 0;
+  color: #fff3d8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  font-weight: 500;
+  letter-spacing: 0.035em;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(255, 220, 155, 0.5),
+    0 0 55px rgba(196, 159, 255, 0.3);
+}
+
+.ceremony-subtitle {
+  margin: 12px 0 0;
+  color: rgba(255, 239, 215, 0.9);
+  font-size: 0.9rem;
+  letter-spacing: 0.13em;
+}
+
+@keyframes ceremonyHeaderEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   DIALOGUE SCENE
+========================================= */
+
+.ceremony-scene {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 1050px);
+  margin: auto auto 0;
+  animation: ceremonySceneEnter 0.8s ease both;
+}
+
+@keyframes ceremonySceneEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   NAME ENTRY
+========================================= */
+
+.ceremony-name-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgba(11, 7, 32, 0.68);
+  backdrop-filter: blur(9px);
+  animation: ceremonyOverlayEnter 0.7s ease both;
+}
+
+.ceremony-name-panel {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 650px);
+  padding: 55px 45px;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid rgba(255, 225, 168, 0.7);
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    rgba(52, 37, 89, 0.97),
+    rgba(17, 12, 43, 0.98)
+  );
+  box-shadow:
+    0 25px 90px rgba(0, 0, 0, 0.5),
+    0 0 55px rgba(255, 216, 140, 0.2),
+    inset 0 0 30px rgba(255, 225, 175, 0.06);
+  animation: ceremonyPanelEnter 0.8s ease both;
+}
+
+.ceremony-name-glow {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(255, 224, 157, 0.13),
+    transparent,
+    rgba(181, 148, 255, 0.13),
+    transparent
+  );
+  animation: ceremonyGlowRotation 28s linear infinite;
+}
+
+.ceremony-name-panel h2 {
+  margin: 0;
+  color: #fff0d2;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 500;
+  text-shadow: 0 0 22px rgba(255, 220, 150, 0.35);
+}
+
+.ceremony-name-description {
+  max-width: 450px;
+  margin: 18px auto 30px;
+  color: rgba(255, 240, 220, 0.85);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* =========================================
+   NAME FORM
+========================================= */
+
+.ceremony-name-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+}
+
+.ceremony-name-form label {
+  color: var(--royal-gold);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ceremony-name-form input {
+  width: min(100%, 410px);
+  min-height: 55px;
+  padding: 13px 18px;
+  border: 1px solid rgba(213, 185, 255, 0.55);
+  border-radius: 12px;
+  outline: none;
+  color: #fff4df;
+  background: rgba(9, 7, 29, 0.75);
+  font: inherit;
+  font-size: 1rem;
+  text-align: center;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ceremony-name-form input::placeholder {
+  color: rgba(222, 207, 240, 0.5);
+}
+
+.ceremony-name-form input:focus {
+  border-color: var(--royal-gold-bright);
+  box-shadow:
+    0 0 0 3px rgba(255, 220, 150, 0.12),
+    0 0 25px rgba(255, 220, 150, 0.2);
+}
+
+.ceremony-name-form input:focus-visible {
+  outline: 2px solid var(--royal-gold-bright);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.ceremony-button {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 53px;
+  margin-top: 15px;
+  padding: 13px 30px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 240, 197, 0.85);
+  border-radius: 999px;
+  color: #35233f;
+  background: linear-gradient(
+    110deg,
+    #e7c17b,
+    #fff1c7,
+    #d4a453
+  );
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 6px 25px rgba(255, 215, 130, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ceremony-button::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 45%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: rotate(25deg);
+  transition: left 0.65s ease;
+}
+
+.ceremony-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 10px 35px rgba(255, 215, 130, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ceremony-button:hover:not(:disabled)::before {
+  left: 130%;
+}
+
+.ceremony-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.ceremony-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ceremony-button:focus-visible {
+  outline: 3px solid #fff3ce;
+  outline-offset: 5px;
+}
+
+/* =========================================
+   ANNOUNCEMENT
+========================================= */
+
+.ceremony-announcement {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 20px;
+  overflow-y: auto;
+  background: rgba(13, 8, 36, 0.42);
+  backdrop-filter: blur(3px);
+  animation: ceremonyOverlayEnter 0.8s ease both;
+}
+
+.ceremony-announcement-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1050px);
+  margin: auto;
+  text-align: center;
+  animation: announcementReveal 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ceremony-announcement-content > .ceremony-eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.32em;
+}
+
+.ceremony-queen-name {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+  color: #fff0b9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 9vw, 7rem);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(255, 231, 164, 0.9),
+    0 0 45px rgba(255, 208, 112, 0.75),
+    0 0 90px rgba(190, 150, 255, 0.5);
+  animation: queenNameGlow 2.5s ease-in-out infinite alternate;
+}
+
+.ceremony-queen-title {
+  margin: 0 0 35px;
+  color: #fff3d8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-style: italic;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 22px rgba(255, 220, 150, 0.65);
+}
+
+.ceremony-announcement-dialogue {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin: 550px auto 0;
+}
+
+@keyframes announcementReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes queenNameGlow {
+  from {
+    filter: brightness(0.95);
+  }
+
+  to {
+    filter: brightness(1.2);
+  }
+}
+
+/* =========================================
+   FALLING CONFETTI
+========================================= */
+
+.ceremony-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ceremony-confetti span {
+  position: absolute;
+  top: -25px;
+  left: var(--confetti-left, 50%);
+  width: var(--confetti-width, 9px);
+  height: var(--confetti-height, 15px);
+  opacity: 0;
+  border-radius: 2px;
+  background: var(--confetti-color, #f5d68d);
+  box-shadow: 0 0 8px rgba(255, 231, 180, 0.3);
+  animation: confettiFall var(--confetti-duration, 5s) linear infinite;
+  animation-delay: var(--confetti-delay, 0s);
+}
+
+/* Individual confetti positions and colors */
+
+.ceremony-confetti span:nth-child(1) { --confetti-left: 3%; --confetti-color: #f5d68d; --confetti-delay: -1s; }
+.ceremony-confetti span:nth-child(2) { --confetti-left: 8%; --confetti-color: #c7a6ff; --confetti-delay: -3s; }
+.ceremony-confetti span:nth-child(3) { --confetti-left: 13%; --confetti-color: #fff1bd; --confetti-delay: -2s; }
+.ceremony-confetti span:nth-child(4) { --confetti-left: 18%; --confetti-color: #8fbcff; --confetti-delay: -4s; }
+.ceremony-confetti span:nth-child(5) { --confetti-left: 23%; --confetti-color: #f3b8dd; --confetti-delay: -1.5s; }
+.ceremony-confetti span:nth-child(6) { --confetti-left: 28%; --confetti-color: #fff1bd; --confetti-delay: -3.5s; }
+.ceremony-confetti span:nth-child(7) { --confetti-left: 33%; --confetti-color: #b99aff; --confetti-delay: -2.5s; }
+.ceremony-confetti span:nth-child(8) { --confetti-left: 38%; --confetti-color: #f5d68d; --confetti-delay: -0.5s; }
+.ceremony-confetti span:nth-child(9) { --confetti-left: 43%; --confetti-color: #8fbcff; --confetti-delay: -4.5s; }
+.ceremony-confetti span:nth-child(10) { --confetti-left: 48%; --confetti-color: #fff1bd; --confetti-delay: -2s; }
+.ceremony-confetti span:nth-child(11) { --confetti-left: 53%; --confetti-color: #f3b8dd; --confetti-delay: -3s; }
+.ceremony-confetti span:nth-child(12) { --confetti-left: 58%; --confetti-color: #c7a6ff; --confetti-delay: -1s; }
+.ceremony-confetti span:nth-child(13) { --confetti-left: 63%; --confetti-color: #f5d68d; --confetti-delay: -4s; }
+.ceremony-confetti span:nth-child(14) { --confetti-left: 68%; --confetti-color: #8fbcff; --confetti-delay: -2.5s; }
+.ceremony-confetti span:nth-child(15) { --confetti-left: 73%; --confetti-color: #fff1bd; --confetti-delay: -1.5s; }
+.ceremony-confetti span:nth-child(16) { --confetti-left: 78%; --confetti-color: #b99aff; --confetti-delay: -3.5s; }
+.ceremony-confetti span:nth-child(17) { --confetti-left: 83%; --confetti-color: #f3b8dd; --confetti-delay: -2s; }
+.ceremony-confetti span:nth-child(18) { --confetti-left: 88%; --confetti-color: #f5d68d; --confetti-delay: -4.5s; }
+.ceremony-confetti span:nth-child(19) { --confetti-left: 93%; --confetti-color: #8fbcff; --confetti-delay: -1s; }
+.ceremony-confetti span:nth-child(20) { --confetti-left: 98%; --confetti-color: #fff1bd; --confetti-delay: -3s; }
+
+.ceremony-confetti span:nth-child(n + 21) {
+  animation-duration: 6.5s;
+}
+
+.ceremony-confetti span:nth-child(3n) {
+  width: 6px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.ceremony-confetti span:nth-child(4n) {
+  width: 5px;
+  height: 18px;
+}
+
+.ceremony-confetti span:nth-child(5n) {
+  border-radius: 50%;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(80px, 110vh, 0) rotate(900deg);
+  }
+}
+
+/* =========================================
+   FINAL BIRTHDAY SCREEN
+========================================= */
+
+.ceremony-finale {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  overflow-y: auto;
+  background: rgba(10, 6, 31, 0.74);
+  backdrop-filter: blur(10px);
+  animation: ceremonyOverlayEnter 0.9s ease both;
+}
+
+.ceremony-finale-panel {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 690px);
+  margin: auto;
+  padding: 48px 45px;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid rgba(255, 226, 168, 0.75);
+  border-radius: 30px;
+  background: linear-gradient(
+    145deg,
+    rgba(52, 37, 89, 0.97),
+    rgba(15, 11, 40, 0.98)
+  );
+  box-shadow:
+    0 25px 100px rgba(0, 0, 0, 0.55),
+    0 0 60px rgba(255, 220, 147, 0.2),
+    inset 0 0 35px rgba(255, 227, 173, 0.07);
+  animation: ceremonyFinaleEnter 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ceremony-finale-glow {
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(255, 226, 165, 0.12),
+    transparent,
+    rgba(176, 144, 255, 0.14),
+    transparent
+  );
+  animation: ceremonyGlowRotation 35s linear infinite;
+}
+
+@keyframes ceremonyGlowRotation {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ceremonyFinaleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ceremony-finale-panel h1 {
+  margin: 0;
+  color: #fff1c9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 500;
+  text-shadow:
+    0 0 20px rgba(255, 223, 157, 0.55),
+    0 0 45px rgba(255, 210, 120, 0.25);
+}
+
+.ceremony-finale-name {
+  margin: 12px 0 0;
+  color: #e4ceff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  text-shadow: 0 0 18px rgba(197, 165, 255, 0.5);
+}
+
+.ceremony-crown {
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 145px;
+  margin: 20px auto 15px;
+  animation: ceremonyCrownFloat 4s ease-in-out infinite;
+}
+
+.ceremony-crown img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 223, 148, 0.55))
+    drop-shadow(0 0 25px rgba(187, 155, 255, 0.35));
+}
+
+@keyframes ceremonyCrownFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+.ceremony-finale-panel h2 {
+  margin: 0;
+  color: var(--royal-gold-bright);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.ceremony-finale-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  width: 65%;
+  margin: 22px auto;
+  color: var(--royal-gold);
+  font-size: 1.2rem;
+  text-shadow: 0 0 12px rgba(255, 220, 150, 0.65);
+}
+
+.ceremony-finale-divider span:first-child,
+.ceremony-finale-divider span:last-child {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 223, 164, 0.8)
+  );
+}
+
+.ceremony-finale-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.ceremony-finale-panel > p:not(.ceremony-eyebrow) {
+  max-width: 510px;
+  margin: 14px auto;
+  color: rgba(255, 244, 229, 0.9);
+  font-size: 0.93rem;
+  line-height: 1.85;
+}
+
+.ceremony-finale-panel .ceremony-finale-wish {
+  margin-top: 22px !important;
+  color: var(--royal-gold-bright) !important;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem !important;
+  font-style: italic;
+}
+
+.ceremony-finale-panel .ceremony-finale-signoff {
+  margin-top: 17px !important;
+  color: #d9c4ff !important;
+  font-size: 0.83rem !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ceremony-finale-panel .ceremony-button {
+  margin-top: 25px;
+}
+
+.ceremony-finale-footer {
+  margin-top: 22px !important;
+  color: rgba(226, 211, 250, 0.65) !important;
+  font-size: 0.72rem !important;
+  font-style: italic;
+}
+
+/* =========================================
+   SHARED ANIMATIONS
+========================================= */
+
+@keyframes ceremonyOverlayEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ceremonyPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .royal-ceremony {
+    padding: 35px 16px 40px;
+  }
+
+  .ceremony-header {
+    margin-bottom: 25px;
+  }
+
+  .ceremony-header h1 {
+    font-size: 2.7rem;
+  }
+
+  .ceremony-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+  }
+
+  .ceremony-subtitle {
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+  }
+
+  .ceremony-name-panel {
+    padding: 42px 24px;
+    border-radius: 22px;
+  }
+
+  .ceremony-announcement {
+    padding: 22px 14px;
+  }
+
+  .ceremony-queen-title {
+    margin-bottom: 25px;
+  }
+
+  .ceremony-finale {
+    padding: 16px;
+  }
+
+  .ceremony-finale-panel {
+    padding: 38px 24px;
+    border-radius: 23px;
+  }
+
+  .ceremony-crown {
+    width: 160px;
+    height: 120px;
+  }
+
+  .ceremony-rings {
+    width: 110vw;
+  }
+
+  .ceremony-announcement-dialogue {
+    margin-top: 85px;
+    }
+}
+
+@media (max-width: 480px) {
+  .royal-ceremony {
+    padding: 28px 12px 30px;
+  }
+
+  .ceremony-header h1 {
+    font-size: 2.25rem;
+  }
+
+  .ceremony-name-overlay {
+    padding: 14px;
+  }
+
+  .ceremony-name-panel {
+    padding: 35px 20px;
+  }
+
+  .ceremony-name-panel h2 {
+    font-size: 2rem;
+  }
+
+  .ceremony-name-description {
+    font-size: 0.86rem;
+  }
+
+  .ceremony-name-form input {
+    font-size: 0.9rem;
+  }
+
+  .ceremony-button {
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 0.78rem;
+  }
+
+  .ceremony-queen-name {
+    font-size: clamp(2.3rem, 11vw, 4rem);
+  }
+
+  .ceremony-queen-title {
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  .ceremony-finale-panel {
+    padding: 32px 19px;
+  }
+
+  .ceremony-finale-panel h1 {
+    font-size: 2.5rem;
+  }
+
+  .ceremony-finale-panel h2 {
+    font-size: 1.05rem;
+  }
+
+  .ceremony-finale-panel > p:not(.ceremony-eyebrow) {
+    font-size: 0.85rem;
+  }
+
+  .ceremony-crown {
+    width: 140px;
+    height: 105px;
+  }
+
+  .ceremony-finale-divider {
+    width: 85%;
+  }
+
+  .ceremony-announcement-dialogue {
+    margin-top: 65px;
+    }
+}
+
+@media (max-width: 360px) {
+  .ceremony-finale-panel {
+    padding: 28px 15px;
+  }
+
+  .ceremony-finale-panel h1 {
+    font-size: 2.15rem;
+  }
+
+  .ceremony-queen-name {
+    font-size: 2.2rem;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ceremony-background,
+  .ceremony-glow,
+  .ceremony-stars,
+  .ceremony-atmosphere,
+  .ceremony-rings,
+  .ceremony-header,
+  .ceremony-scene,
+  .ceremony-name-overlay,
+  .ceremony-name-panel,
+  .ceremony-name-glow,
+  .ceremony-announcement,
+  .ceremony-announcement-content,
+  .ceremony-queen-name,
+  .ceremony-confetti span,
+  .ceremony-finale,
+  .ceremony-finale-panel,
+  .ceremony-finale-glow,
+  .ceremony-crown {
+    animation: none !important;
+  }
+
+  .ceremony-button,
+  .ceremony-name-form input {
+    transition: none;
+  }
+}

@@ -1,0 +1,1362 @@
+
+.game {
+  --violet: #b99aff;
+  --violet-bright: #ddc2ff;
+  --violet-deep: #7955bb;
+  --gold: #d9b477;
+  --gold-light: #f3d7a2;
+  --ink: #171329;
+  --panel: rgba(28, 21, 48, 0.9);
+
+  position: relative;
+  isolation: isolate;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 42px);
+
+  color: #f5edff;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 5%,
+      rgba(105, 61, 163, 0.3),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 5% 65%,
+      rgba(79, 66, 159, 0.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 95% 75%,
+      rgba(142, 70, 180, 0.15),
+      transparent 35%
+    ),
+    linear-gradient(
+      155deg,
+      #171329 0%,
+      #211735 48%,
+      #15152b 100%
+    );
+}
+
+/* Atmospheric background lighting */
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambientGlowOne,
+.ambientGlowTwo,
+.ambientGlowThree {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: 0.28;
+}
+
+.ambientGlowOne {
+  top: 12%;
+  left: -10%;
+  width: 300px;
+  height: 300px;
+  background: #8150cb;
+}
+
+.ambientGlowTwo {
+  top: 40%;
+  right: -10%;
+  width: 350px;
+  height: 350px;
+  background: #584cb0;
+}
+
+.ambientGlowThree {
+  bottom: -15%;
+  left: 35%;
+  width: 400px;
+  height: 250px;
+  background: #7b3e9b;
+}
+
+/* --------------------------------------------------
+   MASTHEAD
+-------------------------------------------------- */
+
+.masthead {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin: 0 auto clamp(26px, 4vw, 48px);
+  text-align: center;
+}
+
+.brandMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 5px;
+  color: var(--violet);
+}
+
+.brandMark svg {
+  width: 39px;
+  height: 39px;
+  filter: drop-shadow(0 0 9px rgba(190, 143, 255, 0.65));
+}
+
+.brandMark span {
+  display: block;
+  width: clamp(28px, 5vw, 78px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    var(--violet)
+  );
+}
+
+.brandEyebrow {
+  margin: 0 0 2px;
+  color: #c9b1e9;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+.brandTitle {
+  margin: 0;
+
+  color: #f5e8ff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 6vw, 4.7rem);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+
+  text-shadow:
+    0 0 12px rgba(211, 167, 255, 0.55),
+    0 0 35px rgba(159, 103, 255, 0.35);
+}
+
+.brandTitle span {
+  color: #d6b3ff;
+}
+
+.brandSubtitle {
+  margin: 7px 0 0;
+  color: #e5d5f8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  letter-spacing: 0.13em;
+}
+
+.titleOrnament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 16px;
+  color: var(--gold);
+}
+
+.titleOrnament span {
+  width: clamp(30px, 6vw, 90px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold)
+  );
+}
+
+.titleOrnament span:last-child {
+  transform: rotate(180deg);
+}
+
+.titleOrnament i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--gold-light);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(225, 183, 255, 0.4);
+}
+
+/* --------------------------------------------------
+   MAIN GAME LAYOUT
+-------------------------------------------------- */
+
+.gameLayout {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: minmax(185px, 0.72fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 42px);
+
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------
+   COURSE PANEL
+-------------------------------------------------- */
+
+.coursePanel {
+  position: relative;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 30px) clamp(15px, 2vw, 24px);
+
+  text-align: center;
+
+  border: 1px solid rgba(207, 167, 255, 0.45);
+  border-radius: 15px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(131, 83, 189, 0.2),
+      transparent 60%
+    ),
+    linear-gradient(
+      150deg,
+      rgba(45, 32, 70, 0.95),
+      rgba(24, 20, 44, 0.96)
+    );
+
+  box-shadow:
+    inset 0 0 0 3px rgba(13, 10, 29, 0.45),
+    inset 0 0 25px rgba(167, 113, 255, 0.09),
+    0 0 20px rgba(152, 102, 255, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.coursePanel::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(221, 188, 255, 0.13);
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.panelOrnament {
+  color: var(--gold-light);
+  font-size: 1.45rem;
+  text-shadow: 0 0 10px rgba(225, 181, 255, 0.65);
+}
+
+.panelEyebrow {
+  margin: 9px 0 8px;
+  color: #c9b2e8;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.courseName {
+  margin: 0;
+
+  color: #f4e7ff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 2.7vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+
+  text-shadow: 0 0 15px rgba(199, 152, 255, 0.32);
+}
+
+/* Decorative course emblem */
+
+.courseArtwork {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-height: 135px;
+  margin: 15px 0 10px;
+
+  overflow: hidden;
+
+  border-top: 1px solid rgba(207, 166, 255, 0.12);
+  border-bottom: 1px solid rgba(207, 166, 255, 0.12);
+
+  background:
+    radial-gradient(
+      ellipse at 50% 70%,
+      rgba(146, 91, 226, 0.25),
+      transparent 60%
+    );
+}
+
+.courseArtwork > svg {
+  position: relative;
+  z-index: 2;
+  width: 72px;
+  height: 90px;
+  color: #d6b1ff;
+  filter: drop-shadow(0 0 10px rgba(186, 128, 255, 0.7));
+}
+
+.courseArtworkGlow {
+  position: absolute;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: rgba(143, 84, 255, 0.2);
+  filter: blur(25px);
+}
+
+.courseCrystalOne,
+.courseCrystalTwo,
+.courseCrystalThree {
+  position: absolute;
+  bottom: 16px;
+
+  display: block;
+  width: 15px;
+  height: 38px;
+
+  border: 1px solid rgba(210, 168, 255, 0.7);
+
+  background: linear-gradient(
+    145deg,
+    #d7aaff,
+    #7542ad 55%,
+    #38265f
+  );
+
+  clip-path: polygon(50% 0, 100% 28%, 80% 100%, 20% 100%, 0 28%);
+  filter: drop-shadow(0 0 5px rgba(174, 111, 255, 0.7));
+}
+
+.courseCrystalOne {
+  left: 18%;
+  transform: rotate(-18deg);
+}
+
+.courseCrystalTwo {
+  right: 18%;
+  height: 48px;
+  transform: rotate(18deg);
+}
+
+.courseCrystalThree {
+  left: 27%;
+  width: 9px;
+  height: 24px;
+  opacity: 0.65;
+}
+
+.difficultyDisplay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.difficultyStars {
+  color: var(--gold-light);
+  font-size: 1.05rem;
+  letter-spacing: 0.22em;
+  text-shadow: 0 0 9px rgba(245, 193, 109, 0.35);
+}
+
+.difficultyText {
+  color: #e3c9f8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.panelDivider {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin: 18px 0;
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+.panelDivider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(221, 181, 124, 0.65)
+  );
+}
+
+.panelDivider span:last-child {
+  transform: rotate(180deg);
+}
+
+.courseDescription {
+  max-width: 250px;
+  margin: 0;
+
+  color: rgba(242, 229, 255, 0.78);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.courseFacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  width: 100%;
+  margin-top: 22px;
+}
+
+.courseFacts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 10px 5px;
+
+  border: 1px solid rgba(199, 162, 255, 0.17);
+  border-radius: 8px;
+  background: rgba(12, 10, 27, 0.35);
+}
+
+.courseFacts span {
+  color: #bba3dc;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.courseFacts strong {
+  color: #f1e3ff;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------
+   PLAY AREA
+-------------------------------------------------- */
+
+.playArea {
+  min-width: 0;
+}
+
+.statusBar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 17px;
+}
+
+.statusMessage {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 11px;
+  min-width: 0;
+
+  padding: 12px 15px;
+
+  border: 1px solid rgba(190, 153, 255, 0.22);
+  border-radius: 10px;
+
+  background: rgba(28, 22, 48, 0.8);
+  box-shadow: inset 0 0 15px rgba(163, 118, 255, 0.05);
+}
+
+.statusIcon {
+  flex-shrink: 0;
+  color: #d6b1ff;
+  font-size: 1.25rem;
+  text-shadow: 0 0 8px rgba(188, 143, 255, 0.7);
+}
+
+.statusMessage p {
+  margin: 0;
+  color: rgba(244, 234, 255, 0.85);
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.statusSuccess {
+  border-color: rgba(123, 224, 191, 0.4);
+}
+
+.statusSuccess .statusIcon {
+  color: #9cf2d4;
+}
+
+.statusFailure {
+  border-color: rgba(255, 140, 174, 0.4);
+}
+
+.statusFailure .statusIcon {
+  color: #ffb3cc;
+}
+
+/* --------------------------------------------------
+   TIMER AND ROTATION STAT CARDS
+-------------------------------------------------- */
+
+.courseStats {
+  display: flex;
+  flex-shrink: 0;
+  gap: 9px;
+}
+
+.statCard {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 120px;
+  padding: 10px 13px;
+
+  border: 1px solid rgba(218, 177, 255, 0.42);
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(57, 40, 85, 0.96),
+      rgba(27, 21, 49, 0.98)
+    );
+
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 0 12px rgba(161, 111, 255, 0.09);
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  color: #e2bfff;
+  filter: drop-shadow(0 0 5px rgba(184, 135, 255, 0.45));
+}
+
+.statIcon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.statText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.statLabel {
+  color: #c6addf;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.statText strong {
+  color: #f3e7ff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.statLimit {
+  color: #c4a9e2;
+  font-size: 0.8rem;
+}
+
+.timerWarning {
+  border-color: rgba(255, 147, 180, 0.75);
+  box-shadow: 0 0 17px rgba(255, 111, 164, 0.22);
+  animation: timerPulse 1s ease-in-out infinite alternate;
+}
+
+.timerWarning .statIcon,
+.timerWarning .statText strong {
+  color: #ffc0d5;
+}
+
+/* --------------------------------------------------
+   BOARD STAGE
+-------------------------------------------------- */
+
+.boardStage {
+  position: relative;
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 790px;
+  margin: 0 auto;
+  padding: 9px;
+
+  border: 1px solid rgba(221, 180, 255, 0.58);
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(184, 138, 255, 0.22),
+      rgba(34, 23, 56, 0.95) 30%,
+      rgba(28, 21, 48, 0.98) 70%,
+      rgba(203, 155, 255, 0.2)
+    );
+
+  box-shadow:
+    inset 0 0 0 3px rgba(15, 11, 29, 0.65),
+    inset 0 0 25px rgba(168, 115, 255, 0.11),
+    0 0 18px rgba(164, 113, 255, 0.2),
+    0 14px 32px rgba(0, 0, 0, 0.3);
+}
+
+.boardStage::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+
+  border: 1px solid rgba(237, 204, 255, 0.17);
+  border-radius: 11px;
+
+  pointer-events: none;
+}
+
+.boardCornerTopLeft,
+.boardCornerTopRight,
+.boardCornerBottomLeft,
+.boardCornerBottomRight {
+  position: absolute;
+  z-index: 4;
+
+  width: 12px;
+  height: 12px;
+
+  border: 2px solid var(--gold);
+  filter: drop-shadow(0 0 4px rgba(238, 190, 255, 0.65));
+  pointer-events: none;
+}
+
+.boardCornerTopLeft {
+  top: 5px;
+  left: 5px;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 5px 0 0;
+}
+
+.boardCornerTopRight {
+  top: 5px;
+  right: 5px;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 5px 0 0;
+}
+
+.boardCornerBottomLeft {
+  bottom: 5px;
+  left: 5px;
+  border-right: 0;
+  border-top: 0;
+  border-radius: 0 0 0 5px;
+}
+
+.boardCornerBottomRight {
+  right: 5px;
+  bottom: 5px;
+  border-left: 0;
+  border-top: 0;
+  border-radius: 0 0 5px;
+}
+
+.boardWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.shotOverlay {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.movingBallAura {
+  fill: rgba(118, 219, 255, 0.35);
+  filter:
+    drop-shadow(0 0 0.1px white)
+    drop-shadow(0 0 0.25px #7feaff)
+    drop-shadow(0 0 0.5px #a58cff);
+}
+
+/* --------------------------------------------------
+   BOARD FOOTER
+-------------------------------------------------- */
+
+.boardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  max-width: 790px;
+  margin: 13px auto 0;
+}
+
+.routeStatus {
+  display: flex;
+  justify-content: center;
+}
+
+.routeConnected,
+.routeIncomplete {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.routeConnected {
+  color: #a9f1d9;
+  text-shadow: 0 0 9px rgba(108, 226, 188, 0.2);
+}
+
+.routeIncomplete {
+  color: rgba(222, 204, 245, 0.7);
+}
+
+.boardHint {
+  margin: 0;
+  color: rgba(220, 201, 242, 0.55);
+  font-size: 0.68rem;
+  text-align: right;
+}
+
+/* --------------------------------------------------
+   GAME CONTROLS
+-------------------------------------------------- */
+
+.gameControls {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 28px);
+
+  max-width: 790px;
+  margin: 28px auto 0;
+}
+
+.shootButton,
+.resetButton,
+.retryButton {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 58px;
+  padding: 0 24px;
+
+  font: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease,
+    opacity 180ms ease;
+}
+
+/* Main shooting button */
+
+.shootButton {
+  position: relative;
+  gap: 14px;
+
+  min-width: min(340px, 55%);
+  min-height: 72px;
+  padding: 9px 25px;
+
+  border: 2px solid #e5bdff;
+  border-radius: 15px;
+
+  color: white;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(235, 205, 255, 0.32),
+      transparent 65%
+    ),
+    linear-gradient(
+      115deg,
+      #6244a8,
+      #9855d5 48%,
+      #5546a2
+    );
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.35),
+    inset 0 -5px 12px rgba(31, 15, 70, 0.3),
+    0 0 12px rgba(182, 123, 255, 0.5),
+    0 0 28px rgba(145, 92, 230, 0.3),
+    0 7px 18px rgba(0, 0, 0, 0.3);
+}
+
+.shootButton::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+
+  border: 1px solid rgba(255, 239, 255, 0.3);
+  border-radius: 9px;
+
+  pointer-events: none;
+}
+
+.shootButton:hover:not(:disabled) {
+  transform: translateY(-3px);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.4),
+    0 0 18px rgba(207, 151, 255, 0.7),
+    0 0 36px rgba(145, 92, 230, 0.4),
+    0 9px 20px rgba(0, 0, 0, 0.35);
+}
+
+.shootGem {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 43px;
+  height: 43px;
+
+  border: 1px solid rgba(238, 222, 255, 0.65);
+  border-radius: 50%;
+
+  color: #e8d8ff;
+
+  background: radial-gradient(
+    circle,
+    rgba(191, 151, 255, 0.6),
+    rgba(65, 40, 117, 0.65)
+  );
+
+  box-shadow:
+    inset 0 0 9px rgba(255, 255, 255, 0.2),
+    0 0 12px rgba(209, 166, 255, 0.5);
+}
+
+.shootGem svg {
+  width: 31px;
+  height: 31px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.shootText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.shootText strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(30, 10, 55, 0.4);
+}
+
+.shootText small {
+  color: rgba(255, 239, 255, 0.72);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.shootArrow {
+  margin-left: auto;
+  color: #f3d9ff;
+  font-size: 1.2rem;
+  text-shadow: 0 0 9px white;
+}
+
+/* Reset button */
+
+.resetButton {
+  gap: 10px;
+
+  min-height: 55px;
+  padding: 0 21px;
+
+  border: 1px solid rgba(218, 181, 255, 0.45);
+  border-radius: 12px;
+
+  color: rgba(245, 231, 255, 0.9);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(58, 43, 82, 0.95),
+      rgba(28, 23, 48, 0.98)
+    );
+
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.08),
+    0 5px 14px rgba(0, 0, 0, 0.2);
+}
+
+.resetButton svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: #d8baff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.resetButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(233, 203, 255, 0.7);
+  background: rgba(76, 55, 107, 0.95);
+  box-shadow: 0 0 15px rgba(163, 116, 255, 0.2);
+}
+
+.shootButton:disabled,
+.resetButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.shootButton:focus-visible,
+.resetButton:focus-visible,
+.retryButton:focus-visible {
+  outline: 2px solid #f0d6ff;
+  outline-offset: 4px;
+}
+
+/* --------------------------------------------------
+   WIN AND LOSS PANEL
+-------------------------------------------------- */
+
+.resultPanel {
+  position: relative;
+  z-index: 2;
+
+  max-width: 420px;
+  margin: 30px auto 0;
+  padding: 27px;
+
+  text-align: center;
+
+  border: 1px solid rgba(218, 177, 255, 0.55);
+  border-radius: 16px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(157, 103, 223, 0.25),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(55, 40, 85, 0.97),
+      rgba(22, 20, 42, 0.98)
+    );
+
+  box-shadow:
+    inset 0 0 25px rgba(179, 127, 255, 0.1),
+    0 0 25px rgba(152, 104, 255, 0.2);
+}
+
+.resultSymbol {
+  color: #e3c4ff;
+  font-size: 2.7rem;
+  text-shadow:
+    0 0 10px rgba(206, 161, 255, 0.9),
+    0 0 25px rgba(169, 117, 255, 0.7);
+}
+
+.resultPanel h2 {
+  margin: 8px 0;
+  color: #f5e8ff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 500;
+}
+
+.resultPanel p {
+  margin: 0 0 20px;
+  color: rgba(232, 218, 248, 0.75);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.retryButton {
+  min-height: 46px;
+  border: 1px solid rgba(221, 192, 255, 0.7);
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(120deg, #7656bb, #514d9c);
+}
+
+.retryButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(127, 104, 233, 0.35);
+}
+
+/* --------------------------------------------------
+   ANIMATIONS
+-------------------------------------------------- */
+
+@keyframes timerPulse {
+  from {
+    box-shadow: 0 0 7px rgba(255, 133, 174, 0.1);
+  }
+
+  to {
+    box-shadow: 0 0 20px rgba(255, 133, 174, 0.35);
+  }
+}
+
+/* --------------------------------------------------
+   TABLET
+-------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .gameLayout {
+    grid-template-columns: minmax(155px, 0.65fr) minmax(0, 1.6fr);
+    gap: 16px;
+  }
+
+  .statusBar {
+    flex-direction: column;
+  }
+
+  .courseStats {
+    justify-content: flex-end;
+  }
+
+  .statCard {
+    flex: 1;
+  }
+
+  .coursePanel {
+    padding-inline: 14px;
+  }
+
+  .courseDescription {
+    font-size: 0.8rem;
+  }
+}
+
+/* --------------------------------------------------
+   MOBILE
+-------------------------------------------------- */
+
+@media (max-width: 650px) {
+  .game {
+    min-height: 100vh;
+    padding: 18px 12px 28px;
+  }
+
+  .masthead {
+    margin-bottom: 24px;
+  }
+
+  .brandMark svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brandEyebrow {
+    font-size: 0.54rem;
+    letter-spacing: 0.2em;
+  }
+
+  .brandSubtitle {
+    font-size: 0.85rem;
+  }
+
+  .titleOrnament {
+    margin-top: 11px;
+  }
+
+  .gameLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .coursePanel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 12px;
+
+    width: 100%;
+    padding: 15px;
+
+    text-align: left;
+  }
+
+  .panelOrnament {
+    display: none;
+  }
+
+  .panelEyebrow {
+    grid-column: 1;
+    margin: 0 0 4px;
+    font-size: 0.53rem;
+  }
+
+  .courseName {
+    grid-column: 1;
+    font-size: 1.4rem;
+  }
+
+  .courseArtwork {
+    grid-column: 2;
+    grid-row: 1 / 4;
+
+    width: 90px;
+    min-height: 92px;
+    margin: 0;
+    border: 0;
+  }
+
+  .courseArtwork > svg {
+    width: 43px;
+    height: 58px;
+  }
+
+  .courseCrystalOne,
+  .courseCrystalTwo,
+  .courseCrystalThree {
+    bottom: 6px;
+  }
+
+  .difficultyDisplay {
+    grid-column: 1;
+    grid-row: 3;
+    align-items: flex-start;
+    gap: 2px;
+    margin-top: 6px;
+  }
+
+  .difficultyStars {
+    font-size: 0.78rem;
+  }
+
+  .difficultyText {
+    font-size: 0.57rem;
+  }
+
+  .panelDivider,
+  .courseDescription,
+  .courseFacts {
+    display: none;
+  }
+
+  .playArea {
+    width: 100%;
+  }
+
+  .statusBar {
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .statusMessage {
+    padding: 10px 12px;
+  }
+
+  .statusMessage p {
+    font-size: 0.75rem;
+  }
+
+  .courseStats {
+    gap: 8px;
+  }
+
+  .statCard {
+    min-width: 0;
+    padding: 9px 10px;
+  }
+
+  .statIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .statLabel {
+    font-size: 0.48rem;
+  }
+
+  .statText strong {
+    font-size: 1.15rem;
+  }
+
+  .boardStage {
+    padding: 7px;
+    border-radius: 12px;
+  }
+
+  .boardFooter {
+    align-items: flex-start;
+  }
+
+  .boardHint {
+    max-width: 55%;
+    font-size: 0.59rem;
+  }
+
+  .gameControls {
+    flex-direction: column-reverse;
+    gap: 12px;
+    width: 100%;
+    margin-top: 22px;
+  }
+
+  .shootButton {
+    width: min(100%, 370px);
+    min-height: 66px;
+  }
+
+  .resetButton {
+    width: min(100%, 370px);
+    min-height: 47px;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 380px) {
+  .game {
+    padding-inline: 8px;
+  }
+
+  .brandTitle {
+    font-size: 2.35rem;
+  }
+
+  .coursePanel {
+    padding: 12px;
+  }
+
+  .courseName {
+    font-size: 1.2rem;
+  }
+
+  .courseArtwork {
+    width: 70px;
+  }
+
+  .statCard {
+    gap: 6px;
+    padding-inline: 7px;
+  }
+
+  .statIcon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .statLabel {
+    font-size: 0.43rem;
+    letter-spacing: 0.07em;
+  }
+
+  .statText strong {
+    font-size: 1rem;
+  }
+
+  .shootButton {
+    min-width: 0;
+    gap: 9px;
+    padding-inline: 13px;
+  }
+
+  .shootText strong {
+    font-size: 0.9rem;
+  }
+
+  .shootGem {
+    width: 37px;
+    height: 37px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .timerWarning {
+    animation: none;
+  }
+
+  .shootButton,
+  .resetButton,
+  .retryButton {
+    transition: none;
+  }
+}

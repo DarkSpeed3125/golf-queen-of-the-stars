@@ -1,0 +1,857 @@
+
+/* =========================================
+   COURSE THREE — CELESTIAL DIVIDE
+========================================= */
+
+.course-three-scene {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #17132d;
+  color: #fff;
+
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* =========================================
+   LAYER 1 — BACKGROUND ARTWORK
+========================================= */
+
+.course-three-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background-image: url("/images/backgrounds/CelestialDivide.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  transform: scale(1.02);
+
+  animation: celestialBreathing 38s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+@keyframes celestialBreathing {
+  from {
+    transform: scale(1.02);
+  }
+
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* =========================================
+   LAYER 2 — VIGNETTE
+========================================= */
+
+.course-three-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(17, 12, 42, 0.12),
+      rgba(17, 12, 42, 0.02) 35%,
+      rgba(17, 12, 42, 0.2) 65%,
+      rgba(13, 9, 35, 0.75)
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   LAYER 3 — CELESTIAL GLOW
+========================================= */
+
+.course-three-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background:
+    radial-gradient(
+      ellipse at 72% 25%,
+      rgba(255, 220, 170, 0.2),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 20% 45%,
+      rgba(135, 120, 255, 0.2),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 50% 65%,
+      rgba(110, 190, 255, 0.12),
+      transparent 50%
+    );
+
+  animation: celestialGlow 10s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+@keyframes celestialGlow {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   LAYER 4 — FLOATING STARDUST
+========================================= */
+
+.course-three-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.95) 1px,
+      transparent 2px
+    ),
+    radial-gradient(
+      circle,
+      rgba(190, 180, 255, 0.85) 1.5px,
+      transparent 2.5px
+    ),
+    radial-gradient(
+      circle,
+      rgba(255, 225, 170, 0.8) 1px,
+      transparent 2px
+    );
+
+  background-size:
+    170px 190px,
+    240px 260px,
+    310px 280px;
+
+  background-position:
+    0 0,
+    50px 100px,
+    100px 30px;
+
+  animation: celestialParticleDrift 30s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes celestialParticleDrift {
+  from {
+    background-position:
+      0 0,
+      50px 100px,
+      100px 30px;
+  }
+
+  to {
+    background-position:
+      0 -400px,
+      50px -320px,
+      100px -450px;
+  }
+}
+
+/* =========================================
+   LAYER 5 — DRIFTING CELESTIAL CLOUDS
+========================================= */
+
+.course-three-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.course-three-clouds span {
+  position: absolute;
+
+  width: 55vw;
+  height: 18vh;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(220, 195, 255, 0.16),
+      rgba(160, 155, 240, 0.08) 45%,
+      transparent 75%
+    );
+
+  filter: blur(25px);
+
+  opacity: 0.45;
+
+  animation: celestialCloudDrift 32s ease-in-out infinite alternate;
+}
+
+.course-three-clouds span:nth-child(1) {
+  left: -15%;
+  top: 25%;
+  animation-delay: 0s;
+}
+
+.course-three-clouds span:nth-child(2) {
+  right: -20%;
+  top: 45%;
+  animation-delay: -8s;
+}
+
+.course-three-clouds span:nth-child(3) {
+  left: 20%;
+  bottom: 10%;
+  animation-delay: -16s;
+}
+
+.course-three-clouds span:nth-child(4) {
+  right: 5%;
+  bottom: 25%;
+  animation-delay: -22s;
+}
+
+@keyframes celestialCloudDrift {
+  from {
+    transform: translateX(-5%) translateY(10px) scale(0.95);
+    opacity: 0.25;
+  }
+
+  to {
+    transform: translateX(12%) translateY(-12px) scale(1.15);
+    opacity: 0.6;
+  }
+}
+
+/* =========================================
+   LAYER 6 — CELESTIAL AURORA
+========================================= */
+
+.course-three-aurora {
+  position: absolute;
+  inset: -20%;
+  z-index: 5;
+
+  background:
+    linear-gradient(
+      125deg,
+      transparent 20%,
+      rgba(100, 210, 255, 0.08) 35%,
+      rgba(190, 135, 255, 0.12) 48%,
+      rgba(255, 220, 175, 0.08) 60%,
+      transparent 75%
+    );
+
+  background-size: 200% 200%;
+
+  filter: blur(28px);
+
+  opacity: 0.65;
+
+  animation: auroraShimmer 22s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+@keyframes auroraShimmer {
+  0% {
+    background-position: 0% 30%;
+    opacity: 0.35;
+    transform: rotate(-3deg) scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  100% {
+    background-position: 100% 70%;
+    opacity: 0.5;
+    transform: rotate(3deg) scale(1.08);
+  }
+}
+
+/* =========================================
+   LAYER 7 — FLOATING CRYSTAL MOTES
+========================================= */
+
+.course-three-crystal-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.course-three-crystal-motes span {
+  position: absolute;
+  bottom: -25px;
+
+  width: 6px;
+  height: 6px;
+
+  background: #d9d2ff;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    0 0 8px 2px rgba(170, 155, 255, 0.7),
+    0 0 18px 5px rgba(110, 180, 255, 0.25);
+
+  transform: rotate(45deg);
+
+  opacity: 0;
+
+  animation: crystalMoteRise 16s linear infinite;
+}
+
+.course-three-crystal-motes span:nth-child(1) {
+  left: 12%;
+  animation-delay: 0s;
+}
+
+.course-three-crystal-motes span:nth-child(2) {
+  left: 29%;
+  animation-delay: 5s;
+}
+
+.course-three-crystal-motes span:nth-child(3) {
+  left: 44%;
+  animation-delay: 9s;
+}
+
+.course-three-crystal-motes span:nth-child(4) {
+  left: 62%;
+  animation-delay: 3s;
+}
+
+.course-three-crystal-motes span:nth-child(5) {
+  left: 78%;
+  animation-delay: 11s;
+}
+
+.course-three-crystal-motes span:nth-child(6) {
+  left: 91%;
+  animation-delay: 7s;
+}
+
+@keyframes crystalMoteRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(45deg) scale(0.6);
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  65% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(35px, -100vh) rotate(225deg) scale(1.2);
+  }
+}
+
+/* =========================================
+   LAYER 8 — ADDITIONAL CELESTIAL SPARKLES
+========================================= */
+
+.course-three-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+
+  background:
+    radial-gradient(
+      circle at 20% 25%,
+      rgba(255, 240, 190, 0.13) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 75% 20%,
+      rgba(190, 175, 255, 0.14) 0 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 60% 75%,
+      rgba(140, 220, 255, 0.1) 0 2px,
+      transparent 3px
+    );
+
+  background-size:
+    280px 280px,
+    350px 350px,
+    420px 420px;
+
+  animation: celestialAtmosphereDrift 25s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes celestialAtmosphereDrift {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position:
+      0 -280px,
+      100px -350px,
+      -80px -420px;
+  }
+}
+
+/* =========================================
+   COURSE HEADER
+========================================= */
+
+.course-three-header {
+  position: absolute;
+  top: 5%;
+  left: 0;
+
+  z-index: 8;
+
+  width: 100%;
+  padding: 0 15px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+  pointer-events: none;
+}
+
+.course-three-eyebrow {
+  margin-bottom: 10px;
+
+  color: #e5d6ff;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 5px;
+
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.course-three-header h1 {
+  margin: 0;
+
+  color: #fff4e3;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 500;
+  letter-spacing: 2px;
+
+  text-shadow:
+    0 0 15px rgba(190, 170, 255, 0.65),
+    0 3px 15px rgba(0, 0, 0, 0.75);
+}
+
+.course-three-header p {
+  margin-top: 10px;
+
+  color: #e0d8f7;
+
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* =========================================
+   TEST / COMPLETION PANELS
+========================================= */
+
+.course-three-test-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  z-index: 9;
+
+  transform: translate(-50%, -50%);
+
+  width: min(90%, 540px);
+  padding: 40px 32px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(42, 33, 77, 0.97),
+      rgba(17, 14, 39, 0.99)
+    );
+
+  border: 1px solid rgba(200, 185, 255, 0.7);
+  border-radius: 16px;
+
+  box-shadow:
+    0 0 0 4px rgba(120, 105, 190, 0.18),
+    0 0 30px rgba(145, 130, 255, 0.18),
+    0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.course-three-panel-icon {
+  display: block;
+
+  margin-bottom: 15px;
+
+  color: #f5dfa8;
+  font-size: 2rem;
+}
+
+.course-three-panel-label {
+  color: #d8c4ff;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+
+  margin-bottom: 12px;
+}
+
+.course-three-test-panel h2 {
+  margin: 0 0 15px;
+
+  color: #fff2dc;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+}
+
+.course-three-test-panel p {
+  color: #e1d9f1;
+
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.course-three-test-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.course-three-test-actions button {
+  padding: 11px 18px;
+
+  color: #eee9fa;
+
+  background: #30294d;
+
+  border: 1px solid #9384c5;
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 0.85rem;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.course-three-test-actions button:hover {
+  transform: translateY(-2px);
+  background: #494071;
+}
+
+.course-three-test-actions .course-three-primary {
+  color: white;
+
+  background: linear-gradient(
+    135deg,
+    #8068cb,
+    #493c94
+  );
+
+  border-color: #c8b4ff;
+}
+
+.course-three-test-actions .course-three-primary:hover {
+  background: linear-gradient(
+    135deg,
+    #9a83df,
+    #6252ad
+  );
+}
+
+/* =========================================
+   GAMEPLAY STAGE
+========================================= */
+
+.course-three-game-stage {
+  position: absolute;
+  inset: 0;
+
+  z-index: 9;
+
+  width: 100%;
+  height: 100%;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background: rgba(16, 12, 35, 0.95);
+}
+
+/* =========================================
+   VICTORY / CELEBRATION PANEL
+========================================= */
+
+.course-three-victory-panel {
+  z-index: 10;
+
+  animation: courseThreeVictoryAppear 0.7s ease-out both;
+}
+
+.course-three-victory-panel h2 {
+  margin: 20px 0 12px;
+
+  color: #fff2dc;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 500;
+
+  text-shadow:
+    0 0 16px rgba(190, 170, 255, 0.45);
+}
+
+.course-three-victory-panel p {
+  color: #e1d9f1;
+
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+/* =========================================
+   COURSE THREE MEDAL
+========================================= */
+
+.course-three-medal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 112px;
+  height: 112px;
+
+  margin: 22px auto 0;
+
+  color: #fff4cf;
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #fff4d4,
+      #c8b4ff 38%,
+      #7860c6 72%,
+      #33245e
+    );
+
+  border: 3px solid rgba(255, 232, 185, 0.9);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 6px rgba(190, 165, 255, 0.12),
+    0 0 25px rgba(160, 150, 255, 0.65),
+    inset 0 0 15px rgba(255, 255, 255, 0.35);
+
+  text-shadow:
+    0 2px 10px rgba(69, 45, 120, 0.7);
+}
+
+.course-three-medal span {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.course-three-medal small {
+  margin-top: 5px;
+
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   VICTORY ANIMATION
+========================================= */
+
+@keyframes courseThreeVictoryAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 992px) {
+  .course-three-background {
+    background-position: 55% center;
+  }
+
+  .course-three-clouds span {
+    filter: blur(20px);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .course-three-background {
+    background-position: 52% center;
+    animation-duration: 45s;
+  }
+
+  .course-three-particles {
+    opacity: 0.7;
+  }
+
+  .course-three-clouds span {
+    width: 75vw;
+    height: 14vh;
+    filter: blur(17px);
+  }
+
+  .course-three-crystal-motes span {
+    width: 4px;
+    height: 4px;
+  }
+
+  .course-three-header {
+    top: 4%;
+  }
+
+  .course-three-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+  }
+
+  .course-three-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .course-three-header p {
+    font-size: 0.7rem;
+  }
+
+  .course-three-test-panel {
+    padding: 30px 20px;
+  }
+
+  .course-three-test-panel h2 {
+    font-size: 1.5rem;
+  }
+
+  .course-three-test-actions {
+    flex-direction: column;
+  }
+
+  .course-three-test-actions button {
+    width: 100%;
+  }
+
+  .course-three-medal {
+    width: 92px;
+    height: 92px;
+  }
+
+  .course-three-victory-panel h2 {
+    font-size: 1.7rem;
+  }
+
+  .course-three-victory-panel p {
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================
+   SHORT SCREENS
+========================================= */
+
+@media (max-height: 600px) {
+  .course-three-header {
+    top: 2%;
+  }
+
+  .course-three-header h1 {
+    font-size: 2rem;
+  }
+
+  .course-three-header p {
+    margin-top: 4px;
+  }
+
+  .course-three-victory-panel {
+    padding: 22px 26px;
+  }
+
+  .course-three-medal {
+    width: 76px;
+    height: 76px;
+  }
+
+  .course-three-victory-panel h2 {
+    margin-top: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .course-three-background,
+  .course-three-glow,
+  .course-three-particles,
+  .course-three-clouds span,
+  .course-three-aurora,
+  .course-three-crystal-motes span,
+  .course-three-atmosphere,
+  .course-three-victory-panel {
+    animation: none !important;
+  }
+}

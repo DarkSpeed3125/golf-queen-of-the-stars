@@ -1,49 +1,595 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+/* =========================================
+   MAIN OPENING
+========================================= */
+
+.opening {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050611;
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================================
+   COSMIC BACKGROUND
+========================================= */
+
+.cosmos {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(64, 46, 117, 0.32),
+      transparent 55%
+    ),
+    linear-gradient(
+      160deg,
+      #050611 0%,
+      #10132b 50%,
+      #08091a 100%
+    );
+  opacity: 0;
+  animation: cosmosReveal 3s ease forwards;
+  animation-delay: 3.5s;
+}
+
+.cosmosVisible {
+  opacity: 1;
+  animation: none;
+}
+
+.stars {
+  position: absolute;
+  inset: -50%;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #ffffff 50%, transparent 100%),
+    radial-gradient(1px 1px at 30% 70%, #ffffff 50%, transparent 100%),
+    radial-gradient(2px 2px at 50% 40%, #b9c9ff 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 15%, #ffffff 50%, transparent 100%),
+    radial-gradient(2px 2px at 85% 60%, #ffffff 50%, transparent 100%),
+    radial-gradient(1px 1px at 20% 85%, #b9c9ff 50%, transparent 100%),
+    radial-gradient(2px 2px at 90% 90%, #ffffff 50%, transparent 100%);
+  background-size: 450px 450px;
+  animation: starDrift 100s linear infinite;
+  opacity: 0.65;
+}
+
+.nebula {
+  position: absolute;
+  width: 85vw;
+  height: 65vw;
+  max-height: 750px;
+  max-width: 1200px;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(104, 70, 180, 0.20),
+      rgba(60, 87, 164, 0.12) 40%,
+      transparent 70%
+    );
+  filter: blur(65px);
+  animation: nebulaPulse 9s ease-in-out infinite alternate;
+}
+
+.ambientGlow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  bottom: -350px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(133, 94, 255, 0.35);
+  filter: blur(130px);
+  border-radius: 50%;
+}
+
+/* =========================================
+   FLOATING CRYSTALS
+========================================= */
+
+.crystal {
+  position: absolute;
+  width: 75px;
+  height: 110px;
+  border: 1px solid rgba(202, 189, 255, 0.4);
+  background: linear-gradient(
+    135deg,
+    rgba(186, 162, 255, 0.20),
+    rgba(75, 124, 255, 0.04),
+    rgba(198, 178, 255, 0.17)
+  );
+  clip-path: polygon(
+    50% 0%,
+    100% 25%,
+    85% 80%,
+    50% 100%,
+    15% 80%,
+    0% 25%
+  );
+  filter: drop-shadow(0 0 18px rgba(149, 116, 255, 0.6));
+  animation: crystalFloat 7s ease-in-out infinite;
+  opacity: 0.65;
+}
+
+.crystalOne {
+  top: 22%;
+  left: 13%;
+  transform: rotate(20deg);
+}
+
+.crystalTwo {
+  top: 35%;
+  right: 14%;
+  width: 55px;
+  height: 85px;
+  animation-delay: -2s;
+}
+
+.crystalThree {
+  bottom: 12%;
+  left: 25%;
+  width: 35px;
+  height: 55px;
+  animation-delay: -4s;
+  opacity: 0.35;
+}
+
+/* =========================================
+   DEDICATION SCREEN
+========================================= */
+
+.dedication {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #03040a;
+  animation: dedicationFadeOut 1.2s ease 5.3s forwards;
+}
+
+.dedicationContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: 24px;
+  animation: dedicationReveal 1.8s ease both;
+}
+
+.dedicationLabel {
+  color: #aaa2c9;
+  font-family: Arial, sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  animation: textReveal 1.5s ease both;
+}
+
+.dedicationContent h1 {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.dedicationContent p {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-style: italic;
+  color: #c9b4ff;
+  letter-spacing: 0.08em;
+}
+
+.dedicationLine {
+  width: 55px;
+  height: 1px;
+  background: #a991ee;
+  margin-top: 12px;
+  animation: lineExpand 1.5s ease 0.8s both;
+}
+
+/* =========================================
+   SKIP INTRO
+========================================= */
+
+.skipButton {
+  position: absolute;
+  bottom: 35px;
+  right: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+  padding: 11px 19px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.75);
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.skipButton span {
+  margin-left: 8px;
+}
+
+.skipButton:hover {
+  background: rgba(177, 151, 255, 0.15);
+  border-color: #b9a4ff;
+  color: #ffffff;
+}
+
+/* =========================================
+   TITLE SCREEN
+========================================= */
+
+.titleScreen {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  animation: titleReveal 2.2s ease both;
+}
+
+.titleContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.eyebrow {
+  color: #b8a6e9;
+  font-family: Arial, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+}
+
+.titleEmblem {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(195, 177, 255, 0.55);
+  border-radius: 50%;
+  color: #e0d2ff;
+  font-size: 2.5rem;
+  box-shadow:
+    0 0 25px rgba(160, 125, 255, 0.2),
+    inset 0 0 20px rgba(160, 125, 255, 0.1);
+  animation: emblemGlow 4s ease-in-out infinite alternate;
+}
+
+.titleContent h1 {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 400;
+  letter-spacing: 0.13em;
+  line-height: 1.1;
+  text-shadow: 0 0 35px rgba(180, 154, 255, 0.25);
+}
+
+.titleContent h1 span {
+  color: #c7b2ff;
+  font-size: 0.56em;
+  letter-spacing: 0.3em;
+  margin-top: 15px;
+}
+
+.titleDivider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #d4c0ff;
+  font-size: 0.9rem;
+}
+
+.titleDivider span {
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a994e7
+  );
+}
+
+.titleDivider span:last-child {
+  transform: rotate(180deg);
+}
+
+.subtitle {
+  color: #c0bfd1;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+}
+
+/* =========================================
+   PLAY BUTTON
+========================================= */
+
+.playButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-width: 245px;
+  margin-top: 22px;
+  padding: 17px 28px;
+  border: 1px solid rgba(202, 183, 255, 0.75);
+  border-radius: 3px;
+  background: rgba(116, 86, 185, 0.13);
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.playButton:hover {
+  background: rgba(151, 117, 230, 0.28);
+  border-color: #e2d6ff;
+  box-shadow:
+    0 0 20px rgba(163, 129, 255, 0.25),
+    inset 0 0 20px rgba(163, 129, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+.playArrow {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.playButton:hover .playArrow {
+  transform: translateX(5px);
+}
+
+.footerText {
+  margin-top: 45px;
+  color: rgba(190, 181, 222, 0.55);
+  font-family: Arial, sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+}
+
+/* =========================================
+   TEMPORARY MAP PLACEHOLDER
+========================================= */
+
+.mapPlaceholder {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px;
+  text-align: center;
+  animation: titleReveal 1.5s ease both;
+}
+
+.mapPlaceholder h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 400;
+  color: #d4c0ff;
+}
+
+.mapPlaceholder p {
+  font-family: Arial, sans-serif;
+  color: #aaa7c1;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes dedicationReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-html {
-  height: 100%;
+@keyframes dedicationFadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    letter-spacing: 0.6em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.35em;
+  }
 }
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@keyframes lineExpand {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 55px;
+    opacity: 1;
+  }
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+@keyframes cosmosReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@keyframes starDrift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-225px, 225px);
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@keyframes nebulaPulse {
+  from {
+    opacity: 0.5;
+    scale: 0.95;
+  }
+  to {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+
+@keyframes crystalFloat {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -22px;
+  }
+}
+
+@keyframes emblemGlow {
+  from {
+    box-shadow: 0 0 15px rgba(160, 125, 255, 0.15);
+  }
+  to {
+    box-shadow: 0 0 35px rgba(160, 125, 255, 0.4);
+  }
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .crystalOne {
+    left: 5%;
+    top: 15%;
+    scale: 0.7;
+  }
+
+  .crystalTwo {
+    right: 5%;
+    top: 25%;
+    scale: 0.75;
+  }
+
+  .titleContent {
+    gap: 20px;
+  }
+
+  .titleEmblem {
+    width: 65px;
+    height: 65px;
+  }
+
+  .titleContent h1 {
+    letter-spacing: 0.08em;
+  }
+
+  .titleContent h1 span {
+    letter-spacing: 0.18em;
+  }
+
+  .subtitle {
+    max-width: 280px;
+    line-height: 1.7;
+  }
+
+  .skipButton {
+    bottom: 25px;
+    right: 20px;
+  }
+
+  .footerText {
+    font-size: 0.5rem;
+    letter-spacing: 0.15em;
+  }
+}
+
+@media (max-width: 480px) {
+  .dedicationContent {
+    gap: 15px;
+  }
+
+  .dedicationLabel {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+  }
+
+  .titleContent h1 {
+    font-size: clamp(2.6rem, 11vw, 3.5rem);
+  }
+
+  .titleContent h1 span {
+    font-size: 0.5em;
+  }
+
+  .playButton {
+    min-width: 220px;
+    padding: 15px 20px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .opening *,
+  .opening *::before,
+  .opening *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

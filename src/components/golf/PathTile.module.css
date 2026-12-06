@@ -1,0 +1,437 @@
+
+.tile {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  place-items: center;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+
+  border: 1px solid rgba(170, 145, 221, 0.2);
+  border-radius: 9px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(117, 86, 171, 0.2),
+      transparent 72%
+    ),
+    linear-gradient(
+      145deg,
+      #34304e 0%,
+      #29263f 48%,
+      #1d1b31 100%
+    );
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.09),
+    inset 0 -9px 18px rgba(5, 5, 20, 0.32),
+    inset 0 0 16px rgba(151, 112, 255, 0.06),
+    0 3px 7px rgba(0, 0, 0, 0.3);
+
+  cursor: default;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease,
+    transform 180ms ease;
+}
+
+/* Subtle stone texture and natural facets */
+
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      transparent 35%,
+      rgba(179, 151, 255, 0.035) 36%,
+      transparent 37%
+    ),
+    linear-gradient(
+      35deg,
+      transparent 58%,
+      rgba(255, 255, 255, 0.035) 59%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 20% 15%,
+      rgba(208, 179, 255, 0.1),
+      transparent 35%
+    );
+
+  opacity: 0.9;
+}
+
+/* Fine gemstone border */
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 2;
+
+  border: 1px solid rgba(194, 169, 255, 0.045);
+  border-radius: 6px;
+
+  pointer-events: none;
+}
+
+.tile:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.rotatable {
+  cursor: pointer;
+}
+
+.rotatable:hover {
+  border-color: rgba(207, 175, 255, 0.65);
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(154, 110, 255, 0.24),
+      transparent 75%
+    ),
+    linear-gradient(
+      145deg,
+      #40365c,
+      #302744 55%,
+      #211c38
+    );
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.13),
+    inset 0 0 22px rgba(163, 121, 255, 0.12),
+    0 0 13px rgba(162, 117, 255, 0.17);
+}
+
+.rotatable:active {
+  transform: scale(0.96);
+}
+
+.tile:focus-visible {
+  outline: 2px solid #e2c5ff;
+  outline-offset: 2px;
+  z-index: 3;
+}
+
+/* SVG artwork */
+
+.pathArtwork {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+  pointer-events: none;
+
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Crystal pathway construction */
+
+.conduit {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pipeShadow {
+  stroke: rgba(8, 7, 25, 0.9);
+  stroke-width: 16;
+  filter: blur(2px);
+}
+
+.pipeMetal {
+  stroke: #b59adf;
+  stroke-width: 12;
+}
+
+.pipeGlow {
+  stroke: #8e7aff;
+  stroke-width: 9;
+  filter: drop-shadow(0 0 5px rgba(148, 117, 255, 0.95));
+}
+
+.pipeCore {
+  stroke: #c7c9ff;
+  stroke-width: 5.5;
+}
+
+.pipeHighlight {
+  stroke: rgba(255, 255, 255, 0.82);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.pathJoint {
+  fill: #f1eaff;
+  stroke: rgba(184, 160, 255, 0.8);
+  stroke-width: 1.5;
+
+  filter:
+    drop-shadow(0 0 4px #b6a1ff)
+    drop-shadow(0 0 7px rgba(156, 117, 255, 0.7));
+}
+
+/* Starting crystal and ball */
+
+.startTile {
+  border-color: rgba(104, 207, 255, 0.32);
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(47, 172, 255, 0.12),
+      transparent 57%
+    ),
+    linear-gradient(
+      145deg,
+      #34314f,
+      #211e3a
+    );
+}
+
+.crystalBall {
+  overflow: visible;
+}
+
+.ballAura {
+  fill: rgba(76, 197, 255, 0.12);
+  stroke: rgba(92, 215, 255, 0.85);
+  stroke-width: 2;
+
+  filter:
+    drop-shadow(0 0 5px #55d9ff)
+    drop-shadow(0 0 10px rgba(72, 164, 255, 0.7));
+}
+
+.ballRim {
+  fill: #8deaff;
+  stroke: #e0fcff;
+  stroke-width: 1.8;
+}
+
+.ballBody {
+  fill: #5d8ee9;
+  stroke: #d8f8ff;
+  stroke-width: 1;
+}
+
+.ballFacet {
+  fill: rgba(193, 237, 255, 0.65);
+  stroke: rgba(235, 252, 255, 0.65);
+  stroke-width: 0.8;
+}
+
+.ballShine {
+  fill: white;
+  filter: drop-shadow(0 0 4px white);
+}
+
+.ballReflection {
+  fill: none;
+  stroke: rgba(212, 249, 255, 0.85);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Crystal rock obstacles */
+
+.blocked {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(159, 91, 226, 0.18),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      #322842,
+      #211b34
+    );
+
+  border-color: rgba(190, 135, 255, 0.28);
+}
+
+.crystalRock {
+  overflow: visible;
+  filter: drop-shadow(0 0 7px rgba(173, 111, 255, 0.38));
+}
+
+.rockBody {
+  fill: #68469c;
+  stroke: #d3aaff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.rockFacetOne {
+  fill: #9b6bd0;
+  opacity: 0.85;
+}
+
+.rockFacetTwo {
+  fill: #d19bff;
+  opacity: 0.75;
+}
+
+.rockFacetThree {
+  fill: #7548b5;
+  opacity: 0.9;
+}
+
+.rockFacetFour {
+  fill: #ae82e9;
+  opacity: 0.7;
+}
+
+.rockOutline {
+  fill: none;
+  stroke: rgba(232, 201, 255, 0.9);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.rockDetail {
+  fill: none;
+  stroke: rgba(235, 208, 255, 0.48);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+/* Destination hole */
+
+.holeTile {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(147, 99, 255, 0.18),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      #34304e,
+      #211e39
+    );
+
+  border-color: rgba(174, 143, 255, 0.3);
+}
+
+.destination {
+  overflow: visible;
+}
+
+.holeOuterGlow {
+  fill: rgba(149, 104, 255, 0.1);
+  filter: drop-shadow(0 0 9px rgba(165, 126, 255, 0.85));
+}
+
+.holeOuterRing {
+  fill: #a78bea;
+  stroke: #eadbff;
+  stroke-width: 2;
+}
+
+.holeInnerRing {
+  fill: #4c376f;
+  stroke: #c9aaff;
+  stroke-width: 2;
+}
+
+.holeCenter {
+  fill: #111020;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 1.5;
+}
+
+.holeShine {
+  fill: rgba(255, 255, 255, 0.7);
+  filter: blur(1px);
+}
+
+/* Connected solution route */
+
+.onPath {
+  border-color: rgba(224, 198, 255, 0.85);
+
+  box-shadow:
+    inset 0 0 18px rgba(164, 123, 255, 0.19),
+    0 0 12px rgba(177, 129, 255, 0.28);
+}
+
+.onPath .pipeGlow {
+  stroke: #c5a0ff;
+  filter:
+    drop-shadow(0 0 6px #c9a5ff)
+    drop-shadow(0 0 10px rgba(174, 123, 255, 0.75));
+}
+
+.onPath .pipeCore {
+  stroke: #f0e6ff;
+}
+
+.onPath .pipeHighlight {
+  stroke: white;
+}
+
+/* Tiles reachable from the starting crystal */
+
+.reachable {
+  border-color: rgba(103, 211, 255, 0.55);
+}
+
+.reachable .pipeGlow {
+  stroke: #73cfff;
+}
+
+.reachable .pipeCore {
+  stroke: #c2f2ff;
+}
+
+/* Empty spaces */
+
+.empty {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(31, 29, 48, 0.95),
+      rgba(20, 19, 34, 0.98)
+    );
+
+  border-color: rgba(148, 132, 190, 0.1);
+
+  box-shadow:
+    inset 0 0 14px rgba(0, 0, 0, 0.3);
+}
+
+/* Accessibility and reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .pathArtwork {
+    transition: none;
+  }
+}
