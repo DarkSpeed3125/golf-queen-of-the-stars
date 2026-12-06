@@ -1,4 +1,5 @@
 
+import { memo, useMemo } from "react";
 import type { ReactNode } from "react";
 
 import PathTile from "./PathTile";
@@ -16,7 +17,7 @@ interface PuzzleGridProps {
   overlay?: ReactNode;
 }
 
-export default function PuzzleGrid({
+const PuzzleGrid = memo(function PuzzleGrid({
   board,
   onRotateTile,
   disabled = false,
@@ -34,23 +35,34 @@ export default function PuzzleGrid({
         row.length === board[0].length
     );
 
-  if (!isValidBoard) {
+  const result = useMemo(() => {
+    if (!isValidBoard) {
+      return null;
+    }
+
+    return findPuzzlePath(board);
+  }, [board, isValidBoard]);
+
+  const pathTileIds = useMemo(
+    () => new Set(showPath && result ? result.path : []),
+    [showPath, result]
+  );
+
+  const reachableTileIds = useMemo(
+    () =>
+      new Set(
+        showPath && result ? result.reachableTileIds : []
+      ),
+    [showPath, result]
+  );
+
+  if (!isValidBoard || !result) {
     return (
       <div className={styles.emptyBoard} role="status">
         No valid puzzle board is available.
       </div>
     );
   }
-
-  const result = findPuzzlePath(board);
-
-  const pathTileIds = new Set(
-    showPath ? result.path : []
-  );
-
-  const reachableTileIds = new Set(
-    showPath ? result.reachableTileIds : []
-  );
 
   const columnCount = board[0].length;
 
@@ -96,4 +108,6 @@ export default function PuzzleGrid({
       </span>
     </section>
   );
-}
+});
+
+export default PuzzleGrid;

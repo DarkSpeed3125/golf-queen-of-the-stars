@@ -1,7 +1,13 @@
 
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import PuzzleGrid from "./PuzzleGrid";
 import styles from "./GolfGame.module.css";
@@ -132,7 +138,9 @@ export default function GolfGame({
     if (phase !== "playing" || timeLeft > 0) return;
 
     setPhase("lost");
-    setMessage("Time has run out. The course awaits another attempt.");
+    setMessage(
+      "Time has run out. The course awaits another attempt."
+    );
   }, [timeLeft, phase]);
 
   // --------------------------------------------------
@@ -141,8 +149,9 @@ export default function GolfGame({
 
   useEffect(() => {
     return () => {
-      if (shotTimer.current) {
+      if (shotTimer.current !== null) {
         clearTimeout(shotTimer.current);
+        shotTimer.current = null;
       }
     };
   }, []);
@@ -151,41 +160,60 @@ export default function GolfGame({
   // TILE ROTATION
   // --------------------------------------------------
 
-  function handleRotateTile(tileId: string) {
-    if (phase !== "playing" || rotationLimitReached) return;
+  const handleRotateTile = useCallback(
+    (tileId: string) => {
+      if (phase !== "playing" || rotationLimitReached) return;
 
-    const selectedTile = board
-      .flat()
-      .find((tile) => tile.id === tileId);
+      setBoard((currentBoard) => {
+        let selectedTile:
+          | PuzzleBoard[number][number]
+          | undefined;
 
-    if (!selectedTile || !isTileRotatable(selectedTile)) {
-      return;
-    }
+        for (const row of currentBoard) {
+          selectedTile = row.find(
+            (tile) => tile.id === tileId
+          );
 
-    setBoard((currentBoard) =>
-      currentBoard.map((row) =>
-        row.map((tile) =>
-          tile.id === tileId ? rotateTile(tile) : tile
-        )
-      )
-    );
+          if (selectedTile) break;
+        }
 
-    const nextRotationCount = rotationCount + 1;
-    setRotationCount(nextRotationCount);
+        if (
+          !selectedTile ||
+          !isTileRotatable(selectedTile)
+        ) {
+          return currentBoard;
+        }
 
-    if (
-      course.rotationLimit !== undefined &&
-      nextRotationCount >= course.rotationLimit
-    ) {
-      setMessage(
-        "You've used your final rotation. You can still shoot or reset the course."
-      );
-    } else {
-      setMessage(
-        "Pathway adjusted. Check your route before shooting."
-      );
-    }
-  }
+        return currentBoard.map((row) =>
+          row.map((tile) =>
+            tile.id === tileId
+              ? rotateTile(tile)
+              : tile
+          )
+        );
+      });
+
+      setRotationCount((current) => {
+        const nextCount = current + 1;
+
+        if (
+          course.rotationLimit !== undefined &&
+          nextCount >= course.rotationLimit
+        ) {
+          setMessage(
+            "You've used your final rotation. You can still shoot or reset the course."
+          );
+        } else {
+          setMessage(
+            "Pathway adjusted. Check your route before shooting."
+          );
+        }
+
+        return nextCount;
+      });
+    },
+    [phase, rotationLimitReached, course.rotationLimit]
+  );
 
   // --------------------------------------------------
   // SHOOTING
@@ -213,8 +241,12 @@ export default function GolfGame({
 
     shotTimer.current = setTimeout(() => {
       shotTimer.current = null;
+
       setPhase("won");
-      setMessage("Beautiful shot! The crystal ball reached the hole.");
+      setMessage(
+        "Beautiful shot! The crystal ball reached the hole."
+      );
+
       onComplete?.();
     }, SHOT_DURATION_MS);
   }
@@ -224,7 +256,7 @@ export default function GolfGame({
   // --------------------------------------------------
 
   function handleReset() {
-    if (shotTimer.current) {
+    if (shotTimer.current !== null) {
       clearTimeout(shotTimer.current);
       shotTimer.current = null;
     }
@@ -233,7 +265,9 @@ export default function GolfGame({
     setTimeLeft(course.timeLimitSeconds);
     setRotationCount(0);
     setPhase("playing");
-    setMessage("Course reset. Find your path to the hole.");
+    setMessage(
+      "Course reset. Find your path to the hole."
+    );
   }
 
   function handleRetry() {
@@ -265,9 +299,13 @@ export default function GolfGame({
 
         return `${column + 0.5},${row + 0.5}`;
       })
-      .filter((point): point is string => point !== null);
+      .filter(
+        (point): point is string => point !== null
+      );
 
-    if (points.length !== pathResult.path.length) return "";
+    if (points.length !== pathResult.path.length) {
+      return "";
+    }
 
     return points
       .map((point, index) =>
@@ -320,7 +358,9 @@ export default function GolfGame({
             ✧
           </div>
 
-          <p className={styles.panelEyebrow}>CURRENT COURSE</p>
+          <p className={styles.panelEyebrow}>
+            CURRENT COURSE
+          </p>
 
           <h2 className={styles.courseName}>
             {course.name}
@@ -364,11 +404,16 @@ export default function GolfGame({
           <div className={styles.courseFacts}>
             <div>
               <span>BOARD</span>
-              <strong>{course.gridSize} × {course.gridSize}</strong>
+              <strong>
+                {course.gridSize} × {course.gridSize}
+              </strong>
             </div>
+
             <div>
               <span>TIME</span>
-              <strong>{formatTime(course.timeLimitSeconds)}</strong>
+              <strong>
+                {formatTime(course.timeLimitSeconds)}
+              </strong>
             </div>
           </div>
         </aside>
@@ -385,9 +430,17 @@ export default function GolfGame({
               }`}
               aria-live="polite"
             >
-              <span className={styles.statusIcon} aria-hidden="true">
-                {phase === "won" ? "✦" : phase === "lost" ? "◇" : "✧"}
+              <span
+                className={styles.statusIcon}
+                aria-hidden="true"
+              >
+                {phase === "won"
+                  ? "✦"
+                  : phase === "lost"
+                    ? "◇"
+                    : "✧"}
               </span>
+
               <p>{message}</p>
             </div>
 
@@ -403,8 +456,12 @@ export default function GolfGame({
                 <span className={styles.statIcon}>
                   <TimerIcon />
                 </span>
+
                 <span className={styles.statText}>
-                  <span className={styles.statLabel}>TIME REMAINING</span>
+                  <span className={styles.statLabel}>
+                    TIME REMAINING
+                  </span>
+
                   <strong>{formatTime(timeLeft)}</strong>
                 </span>
               </div>
@@ -414,8 +471,12 @@ export default function GolfGame({
                   <span className={styles.statIcon}>
                     <RotationIcon />
                   </span>
+
                   <span className={styles.statText}>
-                    <span className={styles.statLabel}>ROTATIONS</span>
+                    <span className={styles.statLabel}>
+                      ROTATIONS
+                    </span>
+
                     <strong>
                       {rotationCount}
                       <span className={styles.statLimit}>
@@ -429,17 +490,35 @@ export default function GolfGame({
           </div>
 
           <div className={styles.boardStage}>
-            <div className={styles.boardCornerTopLeft} aria-hidden="true" />
-            <div className={styles.boardCornerTopRight} aria-hidden="true" />
-            <div className={styles.boardCornerBottomLeft} aria-hidden="true" />
-            <div className={styles.boardCornerBottomRight} aria-hidden="true" />
+            <div
+              className={styles.boardCornerTopLeft}
+              aria-hidden="true"
+            />
+            <div
+              className={styles.boardCornerTopRight}
+              aria-hidden="true"
+            />
+            <div
+              className={styles.boardCornerBottomLeft}
+              aria-hidden="true"
+            />
+            <div
+              className={styles.boardCornerBottomRight}
+              aria-hidden="true"
+            />
 
             <div className={styles.boardWrapper}>
               <PuzzleGrid
                 board={board}
                 onRotateTile={handleRotateTile}
-                disabled={phase !== "playing" || rotationLimitReached}
-                showPath={phase !== "playing" || pathResult.connected}
+                disabled={
+                  phase !== "playing" ||
+                  rotationLimitReached
+                }
+                showPath={
+                  phase !== "playing" ||
+                  pathResult.connected
+                }
                 overlay={
                   phase === "shooting" && shotPathData ? (
                     <svg
@@ -449,11 +528,27 @@ export default function GolfGame({
                       aria-hidden="true"
                     >
                       <defs>
-                        <radialGradient id="movingCrystalGradient" cx="32%" cy="28%">
-                          <stop offset="0%" stopColor="#ffffff" />
-                          <stop offset="35%" stopColor="#d9faff" />
-                          <stop offset="72%" stopColor="#77dfff" />
-                          <stop offset="100%" stopColor="#5488ef" />
+                        <radialGradient
+                          id="movingCrystalGradient"
+                          cx="32%"
+                          cy="28%"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor="#ffffff"
+                          />
+                          <stop
+                            offset="35%"
+                            stopColor="#d9faff"
+                          />
+                          <stop
+                            offset="72%"
+                            stopColor="#77dfff"
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor="#5488ef"
+                          />
                         </radialGradient>
                       </defs>
 
@@ -508,7 +603,10 @@ export default function GolfGame({
           </div>
 
           <div className={styles.boardFooter}>
-            <div className={styles.routeStatus} aria-live="polite">
+            <div
+              className={styles.routeStatus}
+              aria-live="polite"
+            >
               <span
                 className={
                   pathResult.connected
@@ -519,6 +617,7 @@ export default function GolfGame({
                 <span aria-hidden="true">
                   {pathResult.connected ? "✦" : "◇"}
                 </span>
+
                 {pathResult.connected
                   ? "Route connected"
                   : "Route incomplete"}
@@ -542,6 +641,7 @@ export default function GolfGame({
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 7v5h-5M4.5 10a8 8 0 0 1 13.7-3L20 12M4 17v-5h5m10.5 2a8 8 0 0 1-13.7 3L4 12" />
           </svg>
+
           <span>Reset Course</span>
         </button>
 
@@ -551,28 +651,42 @@ export default function GolfGame({
           onClick={handleShoot}
           disabled={phase !== "playing"}
         >
-          <span className={styles.shootGem} aria-hidden="true">
+          <span
+            className={styles.shootGem}
+            aria-hidden="true"
+          >
             <svg viewBox="0 0 48 48">
               <circle cx="24" cy="24" r="17" />
               <path d="m24 8 11 12-4 17-7 4-7-4-4-17Z" />
               <path d="M24 8v33M13 20l11 8 11-8M17 37l7-9 7 9" />
             </svg>
           </span>
+
           <span className={styles.shootText}>
             <strong>SHOOT CRYSTAL</strong>
             <small>Release your shot</small>
           </span>
-          <span className={styles.shootArrow} aria-hidden="true">✧</span>
+
+          <span
+            className={styles.shootArrow}
+            aria-hidden="true"
+          >
+            ✧
+          </span>
         </button>
       </footer>
 
       {/* LOSS PANEL */}
+
       {phase === "lost" && (
         <section
           className={styles.resultPanel}
           aria-live="polite"
         >
-          <div className={styles.resultSymbol} aria-hidden="true">
+          <div
+            className={styles.resultSymbol}
+            aria-hidden="true"
+          >
             ◇
           </div>
 

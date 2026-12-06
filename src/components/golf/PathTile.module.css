@@ -1,4 +1,8 @@
 
+/* =========================================
+   PATH TILE BASE
+========================================= */
+
 .tile {
   position: relative;
   isolation: isolate;
@@ -19,7 +23,7 @@
   background:
     radial-gradient(
       ellipse at 50% 45%,
-      rgba(117, 86, 171, 0.2),
+      rgba(117, 86, 171, 0.16),
       transparent 72%
     ),
     linear-gradient(
@@ -30,23 +34,24 @@
     );
 
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.09),
-    inset 0 -9px 18px rgba(5, 5, 20, 0.32),
-    inset 0 0 16px rgba(151, 112, 255, 0.06),
-    0 3px 7px rgba(0, 0, 0, 0.3);
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 -7px 13px rgba(5, 5, 20, 0.25),
+    0 2px 4px rgba(0, 0, 0, 0.25);
 
   cursor: default;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 
   transition:
-    border-color 200ms ease,
-    background 200ms ease,
-    box-shadow 200ms ease,
-    transform 180ms ease;
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 140ms ease;
 }
 
-/* Subtle stone texture and natural facets */
+/* =========================================
+   STONE TEXTURE
+========================================= */
 
 .tile::before {
   content: "";
@@ -71,11 +76,9 @@
     ),
     radial-gradient(
       ellipse at 20% 15%,
-      rgba(208, 179, 255, 0.1),
+      rgba(208, 179, 255, 0.08),
       transparent 35%
     );
-
-  opacity: 0.9;
 }
 
 /* Fine gemstone border */
@@ -107,7 +110,7 @@
   background:
     radial-gradient(
       ellipse at 50% 45%,
-      rgba(154, 110, 255, 0.24),
+      rgba(154, 110, 255, 0.2),
       transparent 75%
     ),
     linear-gradient(
@@ -118,13 +121,13 @@
     );
 
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.13),
-    inset 0 0 22px rgba(163, 121, 255, 0.12),
-    0 0 13px rgba(162, 117, 255, 0.17);
+    inset 0 1px 2px rgba(255, 255, 255, 0.1),
+    inset 0 0 15px rgba(163, 121, 255, 0.1),
+    0 0 7px rgba(162, 117, 255, 0.12);
 }
 
 .rotatable:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .tile:focus-visible {
@@ -133,7 +136,9 @@
   z-index: 3;
 }
 
-/* SVG artwork */
+/* =========================================
+   SVG ARTWORK
+========================================= */
 
 .pathArtwork {
   position: relative;
@@ -146,11 +151,12 @@
   overflow: visible;
   pointer-events: none;
 
-  transition:
-    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 180ms ease;
 }
 
-/* Crystal pathway construction */
+/* =========================================
+   CRYSTAL CONDUITS
+========================================= */
 
 .conduit {
   fill: none;
@@ -159,9 +165,8 @@
 }
 
 .pipeShadow {
-  stroke: rgba(8, 7, 25, 0.9);
+  stroke: rgba(8, 7, 25, 0.65);
   stroke-width: 16;
-  filter: blur(2px);
 }
 
 .pipeMetal {
@@ -172,7 +177,6 @@
 .pipeGlow {
   stroke: #8e7aff;
   stroke-width: 9;
-  filter: drop-shadow(0 0 5px rgba(148, 117, 255, 0.95));
 }
 
 .pipeCore {
@@ -190,13 +194,11 @@
   fill: #f1eaff;
   stroke: rgba(184, 160, 255, 0.8);
   stroke-width: 1.5;
-
-  filter:
-    drop-shadow(0 0 4px #b6a1ff)
-    drop-shadow(0 0 7px rgba(156, 117, 255, 0.7));
 }
 
-/* Starting crystal and ball */
+/* =========================================
+   STARTING CRYSTAL
+========================================= */
 
 .startTile {
   border-color: rgba(104, 207, 255, 0.32);
@@ -219,13 +221,9 @@
 }
 
 .ballAura {
-  fill: rgba(76, 197, 255, 0.12);
+  fill: rgba(76, 197, 255, 0.16);
   stroke: rgba(92, 215, 255, 0.85);
   stroke-width: 2;
-
-  filter:
-    drop-shadow(0 0 5px #55d9ff)
-    drop-shadow(0 0 10px rgba(72, 164, 255, 0.7));
 }
 
 .ballRim {
@@ -248,7 +246,6 @@
 
 .ballShine {
   fill: white;
-  filter: drop-shadow(0 0 4px white);
 }
 
 .ballReflection {
@@ -258,13 +255,15 @@
   stroke-linecap: round;
 }
 
-/* Crystal rock obstacles */
+/* =========================================
+   CRYSTAL ROCK OBSTACLES
+========================================= */
 
 .blocked {
   background:
     radial-gradient(
       circle at 50% 50%,
-      rgba(159, 91, 226, 0.18),
+      rgba(159, 91, 226, 0.16),
       transparent 65%
     ),
     linear-gradient(
@@ -278,7 +277,6 @@
 
 .crystalRock {
   overflow: visible;
-  filter: drop-shadow(0 0 7px rgba(173, 111, 255, 0.38));
 }
 
 .rockBody {
@@ -322,13 +320,15 @@
   stroke-linejoin: round;
 }
 
-/* Destination hole */
+/* =========================================
+   DESTINATION HOLE
+========================================= */
 
 .holeTile {
   background:
     radial-gradient(
       circle at 50% 50%,
-      rgba(147, 99, 255, 0.18),
+      rgba(147, 99, 255, 0.16),
       transparent 65%
     ),
     linear-gradient(
@@ -345,8 +345,7 @@
 }
 
 .holeOuterGlow {
-  fill: rgba(149, 104, 255, 0.1);
-  filter: drop-shadow(0 0 9px rgba(165, 126, 255, 0.85));
+  fill: rgba(149, 104, 255, 0.2);
 }
 
 .holeOuterRing {
@@ -369,24 +368,22 @@
 
 .holeShine {
   fill: rgba(255, 255, 255, 0.7);
-  filter: blur(1px);
 }
 
-/* Connected solution route */
+/* =========================================
+   COMPLETED PATH
+========================================= */
 
 .onPath {
   border-color: rgba(224, 198, 255, 0.85);
 
   box-shadow:
-    inset 0 0 18px rgba(164, 123, 255, 0.19),
-    0 0 12px rgba(177, 129, 255, 0.28);
+    inset 0 0 12px rgba(164, 123, 255, 0.14),
+    0 0 6px rgba(177, 129, 255, 0.18);
 }
 
 .onPath .pipeGlow {
   stroke: #c5a0ff;
-  filter:
-    drop-shadow(0 0 6px #c9a5ff)
-    drop-shadow(0 0 10px rgba(174, 123, 255, 0.75));
 }
 
 .onPath .pipeCore {
@@ -397,7 +394,9 @@
   stroke: white;
 }
 
-/* Tiles reachable from the starting crystal */
+/* =========================================
+   REACHABLE TILES
+========================================= */
 
 .reachable {
   border-color: rgba(103, 211, 255, 0.55);
@@ -411,7 +410,9 @@
   stroke: #c2f2ff;
 }
 
-/* Empty spaces */
+/* =========================================
+   EMPTY TILES
+========================================= */
 
 .empty {
   background:
@@ -424,10 +425,12 @@
   border-color: rgba(148, 132, 190, 0.1);
 
   box-shadow:
-    inset 0 0 14px rgba(0, 0, 0, 0.3);
+    inset 0 0 10px rgba(0, 0, 0, 0.25);
 }
 
-/* Accessibility and reduced motion */
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .tile,

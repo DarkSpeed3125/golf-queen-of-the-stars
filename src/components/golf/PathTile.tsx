@@ -1,4 +1,5 @@
 
+import { memo } from "react";
 import styles from "./PathTile.module.css";
 import type { PuzzleTile, TileKind } from "../game/types";
 
@@ -32,67 +33,86 @@ const rotatableKinds: TileKind[] = [
   "cross",
 ];
 
-function CrystalConduit({ path }: { path: string }) {
+const CrystalConduit = memo(function CrystalConduit({
+  path,
+}: {
+  path: string;
+}) {
   return (
     <g className={styles.conduit}>
-      {/* Dark foundation beneath the crystal */}
       <path d={path} className={styles.pipeShadow} />
-
-      {/* Metallic outer rim */}
       <path d={path} className={styles.pipeMetal} />
-
-      {/* Main crystal glow */}
       <path d={path} className={styles.pipeGlow} />
-
-      {/* Luminous inner channel */}
       <path d={path} className={styles.pipeCore} />
-
-      {/* Fine light reflection */}
       <path d={path} className={styles.pipeHighlight} />
     </g>
   );
-}
+});
 
-function CrystalBall() {
+const CrystalBall = memo(function CrystalBall() {
   return (
     <g className={styles.crystalBall}>
       <circle cx="50" cy="50" r="23" className={styles.ballAura} />
       <circle cx="50" cy="50" r="17" className={styles.ballRim} />
       <circle cx="50" cy="50" r="13" className={styles.ballBody} />
+
       <path
         d="M 43 43 Q 49 37 56 43 Q 61 49 54 57 Q 47 61 41 53 Z"
         className={styles.ballFacet}
       />
+
       <circle cx="44" cy="43" r="3.5" className={styles.ballShine} />
+
       <path
         d="M 37 53 Q 43 65 55 60"
         className={styles.ballReflection}
       />
     </g>
   );
-}
+});
 
-function CrystalRock() {
+const CrystalRock = memo(function CrystalRock() {
   return (
     <g className={styles.crystalRock}>
       <path
         d="M 50 8 L 78 34 L 72 77 L 50 94 L 28 77 L 22 34 Z"
         className={styles.rockBody}
       />
-      <path d="M 50 8 L 50 94 L 28 77 Z" className={styles.rockFacetOne} />
-      <path d="M 50 8 L 78 34 L 50 48 Z" className={styles.rockFacetTwo} />
-      <path d="M 50 48 L 78 34 L 72 77 L 50 94 Z" className={styles.rockFacetThree} />
-      <path d="M 22 34 L 50 48 L 28 77 Z" className={styles.rockFacetFour} />
+
+      <path
+        d="M 50 8 L 50 94 L 28 77 Z"
+        className={styles.rockFacetOne}
+      />
+
+      <path
+        d="M 50 8 L 78 34 L 50 48 Z"
+        className={styles.rockFacetTwo}
+      />
+
+      <path
+        d="M 50 48 L 78 34 L 72 77 L 50 94 Z"
+        className={styles.rockFacetThree}
+      />
+
+      <path
+        d="M 22 34 L 50 48 L 28 77 Z"
+        className={styles.rockFacetFour}
+      />
+
       <path
         d="M 50 8 L 78 34 L 72 77 L 50 94 L 28 77 L 22 34 Z"
         className={styles.rockOutline}
       />
-      <path d="M 50 8 L 50 48 L 22 34 M 50 48 L 78 34 M 50 48 L 50 94" className={styles.rockDetail} />
+
+      <path
+        d="M 50 8 L 50 48 L 22 34 M 50 48 L 78 34 M 50 48 L 50 94"
+        className={styles.rockDetail}
+      />
     </g>
   );
-}
+});
 
-function DestinationHole() {
+const DestinationHole = memo(function DestinationHole() {
   return (
     <g className={styles.destination}>
       <circle cx="50" cy="50" r="34" className={styles.holeOuterGlow} />
@@ -102,9 +122,9 @@ function DestinationHole() {
       <ellipse cx="44" cy="40" rx="8" ry="3" className={styles.holeShine} />
     </g>
   );
-}
+});
 
-export default function PathTile({
+const PathTile = memo(function PathTile({
   tile,
   onRotate,
   isOnPath = false,
@@ -142,18 +162,24 @@ export default function PathTile({
       case "empty":
         return "Empty tile";
       default:
-        return `${tile.kind} pathway tile${canRotate ? ", activate to rotate clockwise" : ""}`;
+        return `${tile.kind} pathway tile${
+          canRotate ? ", activate to rotate clockwise" : ""
+        }`;
     }
   })();
+
+  const handleClick = () => {
+    if (canRotate) {
+      onRotate(tile.id);
+    }
+  };
 
   return (
     <button
       type="button"
       className={tileClasses}
       data-tile-id={tile.id}
-      onClick={() => {
-        if (canRotate) onRotate(tile.id);
-      }}
+      onClick={handleClick}
       disabled={!canRotate}
       aria-label={accessibleLabel}
       title={canRotate ? "Rotate clockwise" : accessibleLabel}
@@ -161,7 +187,9 @@ export default function PathTile({
       <svg
         className={styles.pathArtwork}
         viewBox="0 0 100 100"
-        style={{ transform: `rotate(${tile.rotation * 90}deg)` }}
+        style={{
+          transform: `rotate(${tile.rotation * 90}deg)`,
+        }}
         aria-hidden="true"
         focusable="false"
       >
@@ -172,7 +200,10 @@ export default function PathTile({
         ) : (
           <>
             {paths.map((path, index) => (
-              <CrystalConduit key={`${tile.id}-path-${index}`} path={path} />
+              <CrystalConduit
+                key={`${tile.id}-path-${index}`}
+                path={path}
+              />
             ))}
 
             {tile.kind === "start" ? (
@@ -192,4 +223,6 @@ export default function PathTile({
       </svg>
     </button>
   );
-}
+});
+
+export default PathTile;
